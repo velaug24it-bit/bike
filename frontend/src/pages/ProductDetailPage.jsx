@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Battery,
@@ -10,12 +9,13 @@ import {
   MessageSquare,
   CheckCircle2,
   AlertCircle,
-  Zap,
 } from 'lucide-react';
-import { api, getErrorMessage, resolveMediaUrl } from '../services/api';
+import { api, getErrorMessage } from '../services/api';
 import { useShowroom } from '../context/ShowroomContext';
 import { DetailSkeleton } from '../components/Skeletons';
 import BackButton from '../components/BackButton';
+import Viewer360 from '../components/Viewer360';
+import Quick360Modal from '../components/Quick360Modal';
 
 export default function ProductDetailPage({ onOpenEnquiry }) {
   const { idOrSlug } = useParams();
@@ -24,15 +24,14 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
   const [relatedVariants, setRelatedVariants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
+  const [fullscreen360Open, setFullscreen360Open] = useState(false);
 
   useEffect(() => {
     let active = true;
     async function loadProduct() {
       setLoading(true);
       setError('');
-      setActiveImageIdx(0);
       setSelectedVariantIdx(0);
 
       try {
@@ -153,55 +152,15 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left: Responsive Image Gallery */}
+          {/* Left: Interactive 360° Vehicle Viewer */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-soft aspect-[4/3] relative">
-              {images.length > 0 ? (
-                <motion.img
-                  key={images[activeImageIdx]}
-                  initial={{ opacity: 0.3, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                  src={resolveMediaUrl(images[activeImageIdx])}
-                  alt={`${product.modelName} view ${activeImageIdx + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-                  <Zap className="w-16 h-16 mb-3 opacity-30" />
-                  <p className="text-sm">Image configurable via Admin Panel</p>
-                </div>
-              )}
-
-              {product.isRtoRequired && (
-                <span className="absolute top-4 left-4 rounded-full bg-navy-900 text-white text-xs font-bold px-3.5 py-1.5 shadow">
-                  RTO Registration Model
-                </span>
-              )}
-            </div>
-
-            {images.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto pb-1">
-                {images.map((img, idx) => (
-                  <button
-                    key={`${img}-${idx}`}
-                    type="button"
-                    onClick={() => setActiveImageIdx(idx)}
-                    className={`w-20 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
-                      activeImageIdx === idx
-                        ? 'border-electric-600 ring-2 ring-electric-500/20'
-                        : 'border-slate-200 opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={resolveMediaUrl(img)}
-                      alt={`Thumbnail ${idx + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+            <Viewer360
+              images={images}
+              images360={product.images360}
+              alt={product.modelName}
+              badge={product.isRtoRequired ? 'RTO Registration Model' : ''}
+              onOpenFullscreen={() => setFullscreen360Open(true)}
+            />
           </div>
 
           {/* Right: Core Info, Variant Selector & CTA */}
@@ -448,6 +407,18 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
           </div>
         </div>
       </div>
+
+      <Quick360Modal
+        isOpen={fullscreen360Open}
+        onClose={() => setFullscreen360Open(false)}
+        item={{
+          brandName: brand.name,
+          title: product.modelName,
+          images,
+          images360: product.images360,
+          badge: product.isRtoRequired ? 'RTO Registration Model' : '',
+        }}
+      />
     </div>
   );
 }

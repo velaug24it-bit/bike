@@ -347,6 +347,12 @@ async function seedCatalog({ force = false } = {}) {
     warranty: '',
     colors: [],
     images: ['/images/franklin-scooter.jpg'],
+    images360: [
+      '/images/franklin-scooter.jpg',
+      '/images/scooter-side.jpg',
+      '/images/scooter-rear.jpg',
+      '/images/scooter-right.jpg',
+    ],
     features: [
       `${item.batteryType} Battery (${item.batteryCapacity})`,
       `Claimed Range: ${item.mileage}`,
@@ -391,6 +397,12 @@ async function seedCatalog({ force = false } = {}) {
         'Graphene battery: 2 years | Lithium battery: 3 years | Motor: 3 years | Controller: 1 year | Charger: 1 year',
       colors: [],
       images: ['/images/warivo-scooter.jpg'],
+      images360: [
+        '/images/warivo-scooter.jpg',
+        '/images/scooter-right.jpg',
+        '/images/scooter-rear.jpg',
+        '/images/scooter-side.jpg',
+      ],
       features: [
         '5 selectable battery configurations (Graphene & Lithium)',
         'Up to 250 km claimed riding range (5.4 kW Lithium)',
@@ -420,6 +432,12 @@ async function seedCatalog({ force = false } = {}) {
     warranty: '',
     colors: [],
     images: ['/images/bgauss-scooter.jpg'],
+    images360: [
+      '/images/bgauss-scooter.jpg',
+      '/images/scooter-side.jpg',
+      '/images/scooter-rear.jpg',
+      '/images/scooter-right.jpg',
+    ],
     features: [],
     variants: [],
     additionalCharges: [],

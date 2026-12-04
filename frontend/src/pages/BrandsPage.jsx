@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,14 +7,17 @@ import {
   Gauge,
   Clock,
   RefreshCw,
+  RotateCw,
 } from 'lucide-react';
 import { useShowroom } from '../context/ShowroomContext';
 import { resolveMediaUrl } from '../services/api';
 import { CardSkeleton } from '../components/Skeletons';
 import BackButton from '../components/BackButton';
+import Quick360Modal from '../components/Quick360Modal';
 
 export default function BrandsPage() {
   const { brands, products, loading, error, refreshShowroom } = useShowroom();
+  const [quick360Item, setQuick360Item] = useState(null);
 
   const displaySlots = brands.slice(0, 6);
 
@@ -120,29 +123,50 @@ export default function BrandsPage() {
                     key={brand._id}
                     className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                   >
-                    <Link
-                      to={`/brands/${brand.slug}`}
-                      className="relative h-52 sm:h-56 bg-slate-100 overflow-hidden block"
-                    >
-                      {cardImage ? (
-                        <img
-                          src={cardImage}
-                          alt={`${brand.name} electric scooter`}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400">
-                          <BatteryCharging className="w-12 h-12" />
-                        </div>
-                      )}
+                    <div className="relative h-52 sm:h-56 bg-slate-100 overflow-hidden">
+                      <Link to={`/brands/${brand.slug}`} className="block w-full h-full">
+                        {cardImage ? (
+                          <img
+                            src={cardImage}
+                            alt={`${brand.name} electric scooter`}
+                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400">
+                            <BatteryCharging className="w-12 h-12" />
+                          </div>
+                        )}
+                      </Link>
 
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <div className="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
                         <span className="rounded-full bg-navy-900/90 text-white text-xs font-semibold px-3 py-1 shadow-sm">
                           {brand.modelCount || 0}{' '}
                           {(brand.modelCount || 0) === 1 ? 'Model' : 'Models'}
                         </span>
                       </div>
-                    </Link>
+
+                      {cardImage && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const brandProd = products.find(
+                              (p) => (p.brandId?._id || p.brandId) === brand._id
+                            );
+                            setQuick360Item({
+                              brandName: brand.name,
+                              title: `${brand.name} Showcase`,
+                              images: [brand.image],
+                              images360: brandProd?.images360 || [brand.image],
+                              detailsLink: `/brands/${brand.slug}`,
+                            });
+                          }}
+                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 hover:bg-navy-900 hover:text-white text-navy-900 text-[11px] font-bold px-3 py-1.5 shadow border border-slate-200 transition-colors"
+                        >
+                          <RotateCw className="w-3.5 h-3.5 text-electric-600" />
+                          360°
+                        </button>
+                      )}
+                    </div>
 
                     <div className="p-5 flex-1 flex flex-col">
                       <div className="flex items-center gap-2.5 mb-1.5">
@@ -261,25 +285,48 @@ export default function BrandsPage() {
                     key={prod._id}
                     className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                   >
-                    <Link
-                      to={`/products/${prod.slug || prod._id}`}
-                      className="relative h-48 bg-slate-100 overflow-hidden block"
-                    >
-                      {imgUrl ? (
-                        <img
-                          src={imgUrl}
-                          alt={prod.modelName}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-slate-400">
-                          <Battery className="w-10 h-10" />
-                        </div>
-                      )}
-                      <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-sm text-navy-900 text-[11px] font-bold px-3 py-1 shadow-sm border border-slate-200/80">
+                    <div className="relative h-48 bg-slate-100 overflow-hidden">
+                      <Link
+                        to={`/products/${prod.slug || prod._id}`}
+                        className="block w-full h-full"
+                      >
+                        {imgUrl ? (
+                          <img
+                            src={imgUrl}
+                            alt={prod.modelName}
+                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-slate-400">
+                            <Battery className="w-10 h-10" />
+                          </div>
+                        )}
+                      </Link>
+                      <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-sm text-navy-900 text-[11px] font-bold px-3 py-1 shadow-sm border border-slate-200/80 pointer-events-none">
                         {brand.name || 'Electric Scooter'}
                       </span>
-                    </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setQuick360Item({
+                            brandName: brand.name,
+                            title: prod.modelName,
+                            images:
+                              prod.images?.length > 0
+                                ? prod.images
+                                : brand.image
+                                ? [brand.image]
+                                : [],
+                            images360: prod.images360 || [],
+                            detailsLink: `/products/${prod.slug || prod._id}`,
+                          })
+                        }
+                        className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-navy-900/90 hover:bg-electric-600 text-white text-[11px] font-bold px-2.5 py-1 shadow transition-colors"
+                      >
+                        <RotateCw className="w-3 h-3 text-eco-400" />
+                        360°
+                      </button>
+                    </div>
 
                     <div className="p-5 flex-1 flex flex-col">
                       <h3 className="font-display text-lg font-bold text-navy-900">
@@ -327,6 +374,12 @@ export default function BrandsPage() {
           )}
         </div>
       </section>
+
+      <Quick360Modal
+        isOpen={Boolean(quick360Item)}
+        onClose={() => setQuick360Item(null)}
+        item={quick360Item}
+      />
     </div>
   );
 }

@@ -10,10 +10,12 @@ import {
   MessageSquare,
   ArrowRight,
   AlertCircle,
+  RotateCw,
 } from 'lucide-react';
 import { api, getErrorMessage, resolveMediaUrl } from '../services/api';
 import { CardSkeleton } from '../components/Skeletons';
 import BackButton from '../components/BackButton';
+import Quick360Modal from '../components/Quick360Modal';
 
 export default function BrandPage({ onOpenEnquiry }) {
   const { brandSlug } = useParams();
@@ -29,6 +31,7 @@ export default function BrandPage({ onOpenEnquiry }) {
 
   // Selected variant index per product card (for multi-variant models like Warivo)
   const [cardVariantIdx, setCardVariantIdx] = useState({});
+  const [quick360Item, setQuick360Item] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -293,33 +296,59 @@ export default function BrandPage({ onOpenEnquiry }) {
                   key={product._id}
                   className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <Link
-                    to={`/products/${product.slug || product._id}`}
-                    className="relative h-56 bg-slate-100 overflow-hidden block"
-                  >
-                    {imgUrl ? (
-                      <img
-                        src={imgUrl}
-                        alt={product.modelName}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-                        <Battery className="w-10 h-10 mb-2 opacity-40" />
-                        <span className="text-xs">Image Configurable in Admin</span>
-                      </div>
-                    )}
+                  <div className="relative h-56 bg-slate-100 overflow-hidden">
+                    <Link
+                      to={`/products/${product.slug || product._id}`}
+                      className="block w-full h-full"
+                    >
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={product.modelName}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                          <Battery className="w-10 h-10 mb-2 opacity-40" />
+                          <span className="text-xs">Image Configurable in Admin</span>
+                        </div>
+                      )}
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQuick360Item({
+                          brandName: brand.name,
+                          title: product.modelName,
+                          images:
+                            product.images?.length > 0
+                              ? product.images
+                              : brand.image
+                              ? [brand.image]
+                              : [],
+                          images360: product.images360 || [],
+                          badge: product.isRtoRequired ? 'RTO Model' : '',
+                          detailsLink: `/products/${product.slug || product._id}`,
+                        })
+                      }
+                      className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-navy-900/90 hover:bg-electric-600 text-white text-[11px] font-bold px-3 py-1.5 shadow-md transition-colors"
+                    >
+                      <RotateCw className="w-3.5 h-3.5 text-eco-400" />
+                      360° View
+                    </button>
+
                     {product.isRtoRequired && (
-                      <span className="absolute top-3 right-3 rounded-full bg-navy-900/90 text-white text-[11px] font-bold px-2.5 py-1">
+                      <span className="absolute top-3 right-3 rounded-full bg-navy-900/90 text-white text-[11px] font-bold px-2.5 py-1 pointer-events-none">
                         RTO Model
                       </span>
                     )}
                     {brand.slug === 'bgauss' && (
-                      <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-white/90 text-[10px] font-semibold text-slate-600 px-2 py-0.5 border border-slate-200">
+                      <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-white/90 text-[10px] font-semibold text-slate-600 px-2 py-0.5 border border-slate-200 pointer-events-none">
                         Showroom preview • Configurable in Admin
                       </span>
                     )}
-                  </Link>
+                  </div>
 
                   <div className="p-5 flex-1 flex flex-col">
                     <div>
@@ -424,6 +453,12 @@ export default function BrandPage({ onOpenEnquiry }) {
           </div>
         )}
       </div>
+
+      <Quick360Modal
+        isOpen={Boolean(quick360Item)}
+        onClose={() => setQuick360Item(null)}
+        item={quick360Item}
+      />
     </div>
   );
 }

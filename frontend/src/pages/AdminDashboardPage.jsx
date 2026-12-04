@@ -53,6 +53,7 @@ const EMPTY_PRODUCT_FORM = {
   colorsText: '',
   featuresText: '',
   images: [],
+  images360: [],
   variants: [],
   additionalCharges: [],
   isRtoRequired: false,
@@ -233,6 +234,7 @@ export default function AdminDashboardPage() {
       colorsText: (p.colors || []).join(', '),
       featuresText: (p.features || []).join('\n'),
       images: p.images || [],
+      images360: p.images360 || [],
       variants: p.variants || [],
       additionalCharges: p.additionalCharges || [],
       isRtoRequired: Boolean(p.isRtoRequired),
@@ -273,6 +275,7 @@ export default function AdminDashboardPage() {
           .map((s) => s.trim())
           .filter(Boolean),
         images: productForm.images,
+        images360: productForm.images360,
         variants: productForm.variants.map((v) => ({
           ...v,
           price: v.price === '' || v.price === null ? null : Number(v.price),
@@ -1398,6 +1401,64 @@ export default function AdminDashboardPage() {
                           setProductForm((prev) => ({
                             ...prev,
                             images: prev.images.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="absolute top-0.5 right-0.5 bg-red-600 text-white rounded-full p-0.5"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 360° Multi-Angle Images Upload */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-bold uppercase text-slate-500">
+                    360° Spin Angle Images (optional multi-angle sequence)
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 rounded-lg bg-eco-50 text-eco-700 hover:bg-eco-100 px-3 py-1 text-xs font-semibold cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {uploadingField === 'product-360' ? 'Uploading...' : 'Add 360° Angle'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleFileUpload(
+                          e.target.files?.[0],
+                          (url) =>
+                            setProductForm((prev) => ({
+                              ...prev,
+                              images360: [...(prev.images360 || []), url],
+                            })),
+                          'product-360'
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(productForm.images360 || []).map((img, idx) => (
+                    <div
+                      key={`360-${img}-${idx}`}
+                      className="relative w-20 h-16 rounded-xl overflow-hidden border border-eco-300"
+                    >
+                      <img
+                        src={resolveMediaUrl(img)}
+                        alt={`Angle ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute bottom-0.5 left-0.5 bg-navy-900/80 text-white text-[9px] px-1 rounded">
+                        #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setProductForm((prev) => ({
+                            ...prev,
+                            images360: prev.images360.filter((_, i) => i !== idx),
                           }))
                         }
                         className="absolute top-0.5 right-0.5 bg-red-600 text-white rounded-full p-0.5"

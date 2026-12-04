@@ -95,6 +95,10 @@ const productSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    images360: {
+      type: [String],
+      default: [],
+    },
     features: {
       type: [String],
       default: [],

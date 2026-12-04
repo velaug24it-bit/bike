@@ -25,7 +25,7 @@ export default function Footer({ onOpenEnquiry }) {
 
   const handleNavSection = (id) => {
     if (location.pathname !== '/') {
-      navigate(`/#${id}`);
+      navigate('/');
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });

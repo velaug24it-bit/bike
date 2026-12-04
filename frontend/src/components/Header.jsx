@@ -13,7 +13,7 @@ export default function Header() {
   const handleSectionNav = (sectionId) => {
     setMobileOpen(false);
     if (location.pathname !== '/') {
-      navigate(`/#${sectionId}`);
+      navigate('/');
       setTimeout(() => {
         const el = document.getElementById(sectionId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });

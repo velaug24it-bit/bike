@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { ShowroomProvider } from './context/ShowroomContext';
 import Header from './components/Header';
@@ -76,12 +76,12 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ToastProvider>
         <ShowroomProvider>
           <AppShell />
         </ShowroomProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

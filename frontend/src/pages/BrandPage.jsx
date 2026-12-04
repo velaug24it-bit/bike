@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   Search,
   SlidersHorizontal,
-  Info,
   MessageSquare,
   ArrowRight,
   AlertCircle,
@@ -25,7 +24,6 @@ export default function BrandPage({ onOpenEnquiry }) {
 
   // Filters
   const [batteryFilter, setBatteryFilter] = useState('All');
-  const [priceFilter, setPriceFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedModelFilter, setSelectedModelFilter] = useState('All');
 
@@ -38,7 +36,6 @@ export default function BrandPage({ onOpenEnquiry }) {
       setLoading(true);
       setError('');
       setBatteryFilter('All');
-      setPriceFilter('All');
       setSearchQuery('');
       setSelectedModelFilter('All');
       setCardVariantIdx({});
@@ -99,27 +96,9 @@ export default function BrandPage({ onOpenEnquiry }) {
         if (!matchTop && !matchVar) return false;
       }
 
-      if (priceFilter !== 'All') {
-        const prices = [];
-        if (typeof p.price === 'number') prices.push(p.price);
-        (p.variants || []).forEach((v) => {
-          if (typeof v.price === 'number') prices.push(v.price);
-        });
-        if (prices.length === 0) return false;
-
-        if (priceFilter === 'under-75k' && !prices.some((val) => val < 75000)) return false;
-        if (
-          priceFilter === '75k-120k' &&
-          !prices.some((val) => val >= 75000 && val <= 120000)
-        ) {
-          return false;
-        }
-        if (priceFilter === 'above-120k' && !prices.some((val) => val > 120000)) return false;
-      }
-
       return true;
     });
-  }, [products, selectedModelFilter, searchQuery, batteryFilter, priceFilter]);
+  }, [products, selectedModelFilter, searchQuery, batteryFilter]);
 
   if (loading) {
     return (
@@ -206,54 +185,24 @@ export default function BrandPage({ onOpenEnquiry }) {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-6">
-        {/* Brand Warranty & Separate Additional Charges (e.g. Warivo) */}
-        {(brand.warrantyInfo?.length > 0 || brand.additionalCharges?.length > 0) && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {brand.warrantyInfo?.length > 0 && (
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-soft">
-                <div className="flex items-center gap-2 text-navy-900 font-display font-bold text-base sm:text-lg mb-3">
-                  <ShieldCheck className="w-5 h-5 text-eco-600" />
-                  {brand.name} Warranty Coverage
+        {/* Brand Warranty Coverage */}
+        {brand.warrantyInfo?.length > 0 && (
+          <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-soft">
+            <div className="flex items-center gap-2 text-navy-900 font-display font-bold text-base sm:text-lg mb-3">
+              <ShieldCheck className="w-5 h-5 text-eco-600" />
+              {brand.name} Warranty Coverage
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+              {brand.warrantyInfo.map((w) => (
+                <div
+                  key={w.component}
+                  className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2"
+                >
+                  <div className="text-[11px] text-slate-500 font-medium">{w.component}</div>
+                  <div className="text-sm font-bold text-navy-900 mt-0.5">{w.duration}</div>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {brand.warrantyInfo.map((w) => (
-                    <div
-                      key={w.component}
-                      className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2"
-                    >
-                      <div className="text-[11px] text-slate-500 font-medium">{w.component}</div>
-                      <div className="text-sm font-bold text-navy-900 mt-0.5">{w.duration}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {brand.additionalCharges?.length > 0 && (
-              <div className="rounded-2xl bg-amber-50/80 border border-amber-200 p-5 shadow-soft">
-                <div className="flex items-center gap-2 text-navy-900 font-display font-bold text-base sm:text-lg mb-1.5">
-                  <Info className="w-5 h-5 text-amber-600" />
-                  Additional Fitting Charges (Shown Separately)
-                </div>
-                <p className="text-xs text-slate-600 mb-3">
-                  Listed scooter prices below exclude fitting charges. Applicable charges are billed
-                  separately:
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {brand.additionalCharges.map((ch) => (
-                    <div
-                      key={ch.label}
-                      className="rounded-xl bg-white border border-amber-200 px-3.5 py-2.5 flex items-center justify-between"
-                    >
-                      <span className="text-sm font-semibold text-navy-900">{ch.label}</span>
-                      <span className="text-base font-extrabold text-navy-900">
-                        ₹{Number(ch.amount).toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+              ))}
+            </div>
           </div>
         )}
 
@@ -264,7 +213,7 @@ export default function BrandPage({ onOpenEnquiry }) {
             Filter {brand.name} Models
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -302,18 +251,6 @@ export default function BrandPage({ onOpenEnquiry }) {
                 </option>
               ))}
             </select>
-
-            <select
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value)}
-              aria-label="Filter by price range"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-electric-600 focus:outline-none"
-            >
-              <option value="All">All Price Ranges</option>
-              <option value="under-75k">Under ₹75,000</option>
-              <option value="75k-120k">₹75,000 – ₹1,20,000</option>
-              <option value="above-120k">Above ₹1,20,000</option>
-            </select>
           </div>
         </div>
 
@@ -327,7 +264,6 @@ export default function BrandPage({ onOpenEnquiry }) {
               type="button"
               onClick={() => {
                 setBatteryFilter('All');
-                setPriceFilter('All');
                 setSearchQuery('');
                 setSelectedModelFilter('All');
               }}
@@ -343,9 +279,6 @@ export default function BrandPage({ onOpenEnquiry }) {
               const activeIdx = cardVariantIdx[product._id] ?? 0;
               const activeVariant = hasVariants ? product.variants[activeIdx] : null;
 
-              const displayPrice = activeVariant
-                ? activeVariant.priceDisplay
-                : product.priceDisplay || 'Contact for Price';
               const displayBatteryType = activeVariant
                 ? activeVariant.batteryType
                 : product.batteryType;
@@ -396,23 +329,6 @@ export default function BrandPage({ onOpenEnquiry }) {
                       <h3 className="font-display text-xl font-bold text-navy-900 mt-0.5">
                         {product.modelName}
                       </h3>
-                    </div>
-
-                    <div className="mt-2.5">
-                      <span
-                        className={`font-display text-2xl font-extrabold ${
-                          displayPrice === 'Contact for Price'
-                            ? 'text-electric-700 text-lg'
-                            : 'text-navy-900'
-                        }`}
-                      >
-                        {displayPrice}
-                      </span>
-                      {hasVariants && (
-                        <span className="block text-[11px] text-slate-500 mt-0.5">
-                          Excl. fitting charges • {activeVariant?.label}
-                        </span>
-                      )}
                     </div>
 
                     {hasVariants && (
@@ -471,7 +387,7 @@ export default function BrandPage({ onOpenEnquiry }) {
                       )}
                       {!displayBatteryType && !displayMileage && !product.motorPower && (
                         <p className="text-xs text-slate-500 italic">
-                          Verified specifications &amp; showroom pricing available on enquiry.
+                          Verified specifications &amp; showroom availability on enquiry.
                         </p>
                       )}
                     </div>

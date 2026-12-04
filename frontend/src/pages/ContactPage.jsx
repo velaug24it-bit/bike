@@ -68,8 +68,8 @@ export default function ContactPage() {
             Contact {showroom.showroomName || 'NEW INDIA MOTORS'}
           </h1>
           <p className="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
-            Visit our electric scooter showroom in Chennimalai for test rides, pricing, battery
-            warranty details, service, and genuine spares.
+            Visit our electric scooter showroom in Chennimalai for test rides, battery warranty
+            details, service, and genuine spares.
           </p>
         </div>
 

@@ -68,8 +68,8 @@ export default function BrandsPage() {
               </h1>
             </div>
             <p className="text-sm text-slate-600 max-w-md">
-              Select a brand below to browse available scooter models, battery options, claimed
-              ranges, and verified prices.
+              Select a brand below to browse available scooter models, battery options, and claimed
+              riding ranges.
             </p>
           </div>
 
@@ -142,16 +142,6 @@ export default function BrandsPage() {
                           {(brand.modelCount || 0) === 1 ? 'Model' : 'Models'}
                         </span>
                       </div>
-
-                      {brand.startingPriceDisplay && (
-                        <div className="absolute bottom-3 right-3">
-                          <span className="rounded-xl bg-white/95 backdrop-blur-sm text-navy-900 text-xs font-extrabold px-3 py-1.5 shadow border border-slate-200/80">
-                            {brand.startingPrice !== null && brand.startingPrice !== undefined
-                              ? `From ${brand.startingPriceDisplay}`
-                              : brand.startingPriceDisplay}
-                          </span>
-                        </div>
-                      )}
                     </Link>
 
                     <div className="p-5 flex-1 flex flex-col">
@@ -173,12 +163,9 @@ export default function BrandsPage() {
                       </p>
 
                       <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <div className="text-xs">
-                          <span className="text-slate-500 block">Starting Price</span>
-                          <span className="font-bold text-navy-900 text-sm">
-                            {brand.startingPriceDisplay || 'Contact for Price'}
-                          </span>
-                        </div>
+                        <span className="text-xs font-semibold text-eco-700 bg-eco-50 px-2.5 py-1 rounded-lg">
+                          Electric Scooters
+                        </span>
                         <Link
                           to={`/brands/${brand.slug}`}
                           className="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 group-hover:bg-electric-600 text-white text-sm font-semibold px-4 py-2.5 transition-colors"
@@ -298,10 +285,6 @@ export default function BrandsPage() {
                       <h3 className="font-display text-lg font-bold text-navy-900">
                         {prod.modelName}
                       </h3>
-
-                      <div className="mt-1.5 font-display text-xl font-extrabold text-electric-700">
-                        {prod.priceDisplay || 'Contact for Price'}
-                      </div>
 
                       <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs sm:text-sm text-slate-600 flex-1">
                         {batterySummary ? (

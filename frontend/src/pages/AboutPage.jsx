@@ -14,8 +14,8 @@ export default function AboutPage({ onOpenEnquiry }) {
     },
     {
       icon: ShieldCheck,
-      title: 'Transparent Pricing',
-      desc: 'Verified price lists with mandatory and extra fitting charges displayed separately and clearly.',
+      title: 'Verified EV Specifications',
+      desc: 'Accurate battery configurations, riding ranges, and warranty details across every scooter model.',
     },
     {
       icon: Wrench,
@@ -59,7 +59,7 @@ export default function AboutPage({ onOpenEnquiry }) {
             <p className="text-slate-600 leading-relaxed">
               <em>&ldquo;{showroom.tagline || 'Ride Smart... Live Better...'}&rdquo;</em> — Our team
               helps families, students, and daily commuters select reliable electric scooters with
-              verified specifications and clear pricing.
+              verified specifications and dependable after-sales support.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">

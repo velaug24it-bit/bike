@@ -42,8 +42,8 @@ export default function HomePage({ onOpenEnquiry }) {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-              Explore the latest electric scooters with smart technology, performance and affordable
-              pricing at Chennimalai&apos;s trusted EV dealership.
+              Explore the latest electric scooters with smart technology and reliable performance at
+              Chennimalai&apos;s trusted EV dealership.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">

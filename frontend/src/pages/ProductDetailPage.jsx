@@ -9,7 +9,6 @@ import {
   MessageCircle,
   MessageSquare,
   CheckCircle2,
-  Info,
   AlertCircle,
   Zap,
 } from 'lucide-react';
@@ -94,10 +93,6 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
       ? [brand.image]
       : [];
 
-  const displayPrice = activeVariant
-    ? activeVariant.priceDisplay
-    : product.priceDisplay || 'Contact for Price';
-
   const specRows = [
     { label: 'Brand', value: brand.name },
     { label: 'Model', value: product.modelName },
@@ -123,11 +118,6 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
       value: (activeVariant && activeVariant.warranty) || product.warranty,
     },
   ].filter((row) => row.value && String(row.value).trim() !== '');
-
-  const additionalCharges =
-    product.additionalCharges?.length > 0
-      ? product.additionalCharges
-      : brand.additionalCharges || [];
 
   const waDigits = (showroom.whatsappNumber || '').replace(/[^\d]/g, '');
   const enquiryText = `Hello NEW INDIA MOTORS, I would like details for ${brand.name || ''} ${
@@ -230,28 +220,18 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
               )}
             </div>
 
-            {/* Price Box */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                {activeVariant ? `Listed Price (${activeVariant.label})` : 'Showroom Price'}
-              </div>
-              <div className="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
-                {displayPrice}
-              </div>
-              {displayPrice === 'Contact for Price' ? (
-                <p className="text-xs text-slate-500 mt-1.5">
-                  Verified pricing and specifications are available directly from our Chennimalai
-                  showroom.
-                </p>
-              ) : additionalCharges.length > 0 ? (
-                <p className="text-xs text-amber-700 font-medium mt-1.5">
-                  Excludes fitting charges listed separately below.
-                </p>
-              ) : null}
-
-              {/* Quick Highlights */}
-              {(activeVariant?.mileage || product.mileage || activeVariant?.batteryType || product.batteryType) && (
-                <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-4">
+            {/* Configuration Highlights */}
+            {(activeVariant?.mileage ||
+              product.mileage ||
+              activeVariant?.batteryType ||
+              product.batteryType) && (
+              <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                  {activeVariant
+                    ? `Selected Configuration (${activeVariant.label})`
+                    : 'Key Configuration'}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {(activeVariant?.batteryType || product.batteryType) && (
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0">
@@ -280,8 +260,8 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
                     </div>
                   )}
                 </div>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* Embedded Battery Variant Selector (e.g. Warivo 5 configs) */}
             {hasVariants && (
@@ -301,16 +281,7 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
                           : 'bg-slate-50 text-navy-900 border-slate-200 hover:border-electric-500'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm">{v.label}</span>
-                        <span
-                          className={`text-sm font-extrabold ${
-                            selectedVariantIdx === idx ? 'text-eco-400' : 'text-electric-700'
-                          }`}
-                        >
-                          {v.priceDisplay}
-                        </span>
-                      </div>
+                      <div className="font-bold text-sm">{v.label}</div>
                       <div
                         className={`text-xs mt-1 ${
                           selectedVariantIdx === idx ? 'text-slate-300' : 'text-slate-500'
@@ -344,17 +315,8 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
                             : 'bg-slate-50 text-navy-900 border-slate-200 hover:border-electric-500'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-xs sm:text-sm">
-                            {sib.batteryType} {sib.batteryCapacity}
-                          </span>
-                          <span
-                            className={`text-sm font-extrabold ${
-                              isCurrent ? 'text-eco-400' : 'text-electric-700'
-                            }`}
-                          >
-                            {sib.priceDisplay}
-                          </span>
+                        <div className="font-bold text-xs sm:text-sm">
+                          {sib.batteryType} {sib.batteryCapacity}
                         </div>
                         <div
                           className={`text-xs mt-0.5 ${
@@ -468,34 +430,6 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            {additionalCharges.length > 0 && (
-              <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-6 shadow-soft">
-                <div className="flex items-center gap-2 font-display font-bold text-navy-900 text-lg mb-2">
-                  <Info className="w-5 h-5 text-amber-600" />
-                  Additional Fitting Charges
-                </div>
-                <p className="text-xs text-slate-600 mb-4">
-                  These charges are separate from the listed scooter price:
-                </p>
-                <div className="space-y-2.5">
-                  {additionalCharges.map((ch) => (
-                    <div
-                      key={ch.label}
-                      className="rounded-xl bg-white border border-amber-200 px-4 py-3 flex items-center justify-between"
-                    >
-                      <div>
-                        <div className="text-sm font-semibold text-navy-900">{ch.label}</div>
-                        {ch.note && <div className="text-[11px] text-slate-500">{ch.note}</div>}
-                      </div>
-                      <div className="font-display font-extrabold text-navy-900">
-                        ₹{Number(ch.amount).toLocaleString('en-IN')}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {product.features?.length > 0 && (
               <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
                 <h2 className="font-display font-bold text-navy-900 text-lg mb-4">

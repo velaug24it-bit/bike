@@ -48,6 +48,20 @@ function createApp() {
 
   app.use('/uploads', express.static(uploadsRoot));
 
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'NEW INDIA MOTORS Electric Scooter Showroom API',
+      status: 'running',
+      endpoints: {
+        health: '/api/health',
+        brands: '/api/brands',
+        products: '/api/products',
+        showroom: '/api/showroom',
+      },
+    });
+  });
+
   app.get('/api/health', (req, res) => {
     res.status(200).json({ success: true, status: 'ok', service: 'new-india-motors-api' });
   });

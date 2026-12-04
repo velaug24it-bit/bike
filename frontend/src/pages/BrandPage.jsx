@@ -155,9 +155,9 @@ export default function BrandPage({ onOpenEnquiry }) {
       <section className="bg-gradient-to-br from-white via-slate-50 to-electric-50/70 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <BackButton fallbackTo="/" label="Back" />
+            <BackButton fallbackTo="/brands" label="Back" />
             <Link
-              to="/"
+              to="/brands"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-electric-700 hover:text-navy-900 font-semibold transition-colors"
             >
               All Brands

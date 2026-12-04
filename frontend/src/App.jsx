@@ -7,8 +7,11 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import EnquiryModal from './components/EnquiryModal';
 import HomePage from './pages/HomePage';
+import BrandsPage from './pages/BrandsPage';
 import BrandPage from './pages/BrandPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 
@@ -21,6 +24,9 @@ function ScrollToTop() {
 }
 
 function AppShell() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === '/';
+
   const [enquiryState, setEnquiryState] = useState({
     isOpen: false,
     brandId: null,
@@ -50,17 +56,20 @@ function AppShell() {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage onOpenEnquiry={openEnquiry} />} />
+          <Route path="/brands" element={<BrandsPage />} />
           <Route path="/brands/:brandSlug" element={<BrandPage onOpenEnquiry={openEnquiry} />} />
           <Route
             path="/products/:idOrSlug"
             element={<ProductDetailPage onOpenEnquiry={openEnquiry} />}
           />
+          <Route path="/about" element={<AboutPage onOpenEnquiry={openEnquiry} />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="*" element={<HomePage onOpenEnquiry={openEnquiry} />} />
         </Routes>
       </div>
-      <Footer onOpenEnquiry={openEnquiry} />
+      {!isHomePage && <Footer onOpenEnquiry={openEnquiry} />}
       <FloatingWhatsApp onOpenEnquiry={openEnquiry} />
       <EnquiryModal
         isOpen={enquiryState.isOpen}

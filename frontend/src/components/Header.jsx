@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X, Zap, ChevronRight, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useShowroom } from '../context/ShowroomContext';
@@ -7,37 +7,13 @@ import { useShowroom } from '../context/ShowroomContext';
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { showroom } = useShowroom();
-  const location = useLocation();
   const navigate = useNavigate();
 
-  const handleSectionNav = (sectionId) => {
-    setMobileOpen(false);
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
-      return;
-    }
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const navItems = [
-    {
-      label: 'Home',
-      action: () => {
-        setMobileOpen(false);
-        navigate('/');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      },
-    },
-    { label: 'Brands', action: () => handleSectionNav('brands') },
-    { label: 'About Us', action: () => handleSectionNav('about') },
-    { label: 'Contact', action: () => handleSectionNav('contact') },
+    { label: 'Home', to: '/' },
+    { label: 'Brands', to: '/brands' },
+    { label: 'About Us', to: '/about' },
+    { label: 'Contact', to: '/contact' },
   ];
 
   return (
@@ -83,18 +59,27 @@ export default function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-7">
             {navItems.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={item.action}
-                className="text-sm font-semibold text-slate-700 hover:text-electric-600 transition-colors"
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'text-electric-600'
+                      : 'text-slate-700 hover:text-electric-600'
+                  }`
+                }
               >
                 {item.label}
-              </button>
+              </NavLink>
             ))}
             <button
               type="button"
-              onClick={() => handleSectionNav('brands')}
+              onClick={() => {
+                setMobileOpen(false);
+                navigate('/brands');
+              }}
               className="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 hover:bg-electric-600 text-white text-sm font-semibold px-5 py-2.5 shadow-sm hover:shadow-md transition-all"
             >
               Explore Scooters
@@ -125,18 +110,28 @@ export default function Header() {
           >
             <div className="px-4 py-4 space-y-1.5">
               {navItems.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={item.action}
-                  className="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100 hover:text-electric-600 transition-colors"
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `block w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-electric-50 text-electric-700'
+                        : 'text-slate-800 hover:bg-slate-100 hover:text-electric-600'
+                    }`
+                  }
                 >
                   {item.label}
-                </button>
+                </NavLink>
               ))}
               <button
                 type="button"
-                onClick={() => handleSectionNav('brands')}
+                onClick={() => {
+                  setMobileOpen(false);
+                  navigate('/brands');
+                }}
                 className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 text-white text-base font-semibold px-5 py-3 shadow-sm"
               >
                 Explore Scooters

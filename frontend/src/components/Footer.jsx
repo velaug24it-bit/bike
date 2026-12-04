@@ -1,4 +1,4 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   MapPin,
   Phone,
@@ -13,8 +13,6 @@ import { useShowroom } from '../context/ShowroomContext';
 
 export default function Footer({ onOpenEnquiry }) {
   const { showroom } = useShowroom();
-  const navigate = useNavigate();
-  const location = useLocation();
 
   const cleanPhone = (val) => (val || '').replace(/[^+\d]/g, '');
   const cleanWa = (val) => (val || '').replace(/[^\d]/g, '');
@@ -22,19 +20,6 @@ export default function Footer({ onOpenEnquiry }) {
   const primaryTel = cleanPhone(showroom.phonePrimary);
   const secondaryTel = cleanPhone(showroom.phoneSecondary);
   const waDigits = cleanWa(showroom.whatsappNumber);
-
-  const handleNavSection = (id) => {
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
-      return;
-    }
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const mapsUrl =
     showroom.googleMapsUrl ||
@@ -190,31 +175,19 @@ export default function Footer({ onOpenEnquiry }) {
                 </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavSection('brands')}
-                  className="hover:text-white transition-colors"
-                >
+                <Link to="/brands" className="hover:text-white transition-colors">
                   All Brands
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavSection('popular')}
-                  className="hover:text-white transition-colors"
-                >
-                  Popular Electric Scooters
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavSection('about')}
-                  className="hover:text-white transition-colors"
-                >
+                <Link to="/about" className="hover:text-white transition-colors">
                   About Us
-                </button>
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-white transition-colors">
+                  Contact
+                </Link>
               </li>
               <li>
                 <Link to="/privacy-policy" className="hover:text-white transition-colors">

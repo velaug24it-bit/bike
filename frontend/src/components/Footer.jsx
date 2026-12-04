@@ -7,7 +7,6 @@ import {
   Mail,
   Zap,
   ShieldCheck,
-  Lock,
   MessageSquare,
 } from 'lucide-react';
 import { useShowroom } from '../context/ShowroomContext';
@@ -234,13 +233,9 @@ export default function Footer({ onOpenEnquiry }) {
               Chennimalai. All rights reserved.
             </span>
           </div>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-electric-400 transition-colors"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            Admin Dashboard
-          </Link>
+          <span className="text-slate-500">
+            {showroom.subtitle || 'Sales | Service | Spares'}
+          </span>
         </div>
       </div>
     </footer>

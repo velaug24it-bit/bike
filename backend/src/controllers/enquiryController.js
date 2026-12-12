@@ -1,22 +1,44 @@
 const mongoose = require('mongoose');
 const Enquiry = require('../models/Enquiry');
+const Brand = require('../models/Brand');
+const Product = require('../models/Product');
+const ShowroomSettings = require('../models/ShowroomSettings');
+const { sendEnquiryNotification } = require('../services/emailService');
 
 async function createEnquiry(req, res, next) {
   try {
     const { customerName, phone, email, brandId, productId, selectedVariant, message } = req.body;
 
+    const validBrandId = brandId && mongoose.Types.ObjectId.isValid(brandId) ? brandId : null;
+    const validProductId =
+      productId && mongoose.Types.ObjectId.isValid(productId) ? productId : null;
+
     const enquiry = await Enquiry.create({
       customerName: customerName.trim(),
       phone: phone.trim(),
       email: email ? email.trim() : '',
-      brandId: brandId && mongoose.Types.ObjectId.isValid(brandId) ? brandId : null,
-      productId: productId && mongoose.Types.ObjectId.isValid(productId) ? productId : null,
+      brandId: validBrandId,
+      productId: validProductId,
       selectedVariant: selectedVariant ? selectedVariant.trim() : '',
       message: message ? message.trim() : '',
     });
 
+    const [brandDoc, productDoc, showroomDoc] = await Promise.all([
+      validBrandId ? Brand.findById(validBrandId).select('name').lean() : null,
+      validProductId ? Product.findById(validProductId).select('modelName').lean() : null,
+      ShowroomSettings.findOne({ singletonKey: 'primary' }).select('email').lean(),
+    ]);
+
+    const emailResult = await sendEnquiryNotification({
+      enquiry,
+      brandName: brandDoc?.name || '',
+      productName: productDoc?.modelName || '',
+      toEmail: showroomDoc?.email || '',
+    });
+
     res.status(201).json({
       success: true,
+      emailSent: emailResult.sent,
       message: 'Enquiry submitted successfully. Our showroom team will contact you soon.',
       data: enquiry,
     });
@@ -58,4 +80,3 @@ async function updateEnquiryStatus(req, res, next) {
 }
 
 module.exports = { createEnquiry, getEnquiries, updateEnquiryStatus };
-

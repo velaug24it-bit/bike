@@ -10,16 +10,11 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { useShowroom } from '../context/ShowroomContext';
+import { formatWaHref, getShowroomContacts } from '../utils/contact';
 
 export default function Footer({ onOpenEnquiry }) {
   const { showroom } = useShowroom();
-
-  const cleanPhone = (val) => (val || '').replace(/[^+\d]/g, '');
-  const cleanWa = (val) => (val || '').replace(/[^\d]/g, '');
-
-  const primaryTel = cleanPhone(showroom.phonePrimary);
-  const secondaryTel = cleanPhone(showroom.phoneSecondary);
-  const waDigits = cleanWa(showroom.whatsappNumber);
+  const contacts = getShowroomContacts(showroom);
 
   const mapsUrl =
     showroom.googleMapsUrl ||
@@ -27,12 +22,13 @@ export default function Footer({ onOpenEnquiry }) {
 
   return (
     <footer id="contact" className="bg-navy-950 text-slate-300 border-t border-navy-800">
+      <div className="h-1 w-full bg-gradient-to-r from-eco-500 via-electric-500 to-eco-500" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* 1. Showroom Identity & Address */}
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-electric-600/20 border border-electric-500/30 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-600/30 to-eco-500/20 border border-electric-500/30 flex items-center justify-center">
                 <Zap className="w-5 h-5 text-eco-400" />
               </div>
               <div>
@@ -59,65 +55,68 @@ export default function Footer({ onOpenEnquiry }) {
             )}
           </div>
 
-          {/* 2. Verified Contact Actions (Call Now, WhatsApp, Email) */}
+          {/* 2. Verified Contact Actions (Both Numbers, WhatsApp, Email) */}
           <div>
             <h4 className="font-display font-bold text-white text-base mb-4">Contact Showroom</h4>
             <div className="space-y-2.5 text-sm">
-              {primaryTel ? (
-                <a
-                  href={`tel:${primaryTel}`}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold px-4 py-2.5 transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  Call Now ({showroom.phonePrimary})
-                </a>
-              ) : null}
+              <a
+                href={contacts.telPrimary}
+                className="w-full inline-flex items-center justify-between rounded-xl bg-white/5 hover:bg-electric-600 border border-white/10 text-white font-semibold px-3.5 py-2.5 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-eco-400" />
+                  Call Primary
+                </span>
+                <span>{contacts.phonePrimary}</span>
+              </a>
 
-              {secondaryTel ? (
-                <a
-                  href={`tel:${secondaryTel}`}
-                  className="flex items-center gap-2.5 text-slate-200 hover:text-electric-400 transition-colors pt-1"
-                >
-                  <Phone className="w-4 h-4 text-electric-400 shrink-0" />
-                  <span>Alt: {showroom.phoneSecondary}</span>
-                </a>
-              ) : null}
+              <a
+                href={contacts.telSecondary}
+                className="w-full inline-flex items-center justify-between rounded-xl bg-white/5 hover:bg-electric-600 border border-white/10 text-white font-semibold px-3.5 py-2.5 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-electric-400" />
+                  Call Secondary
+                </span>
+                <span>{contacts.phoneSecondary}</span>
+              </a>
 
-              {waDigits ? (
+              <div className="grid grid-cols-2 gap-2">
                 <a
-                  href={`https://wa.me/${waDigits}`}
+                  href={formatWaHref(contacts.phonePrimary)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-eco-600 hover:bg-eco-500 text-white font-semibold px-4 py-2.5 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-eco-600 hover:bg-eco-500 text-white text-xs font-bold px-3 py-2.5 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp Showroom
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp 1
                 </a>
-              ) : null}
-
-              {showroom.email ? (
                 <a
-                  href={`mailto:${showroom.email}`}
-                  className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors pt-1"
+                  href={formatWaHref(contacts.phoneSecondary)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-eco-600 hover:bg-eco-500 text-white text-xs font-bold px-3 py-2.5 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-electric-400 shrink-0" />
-                  <span>{showroom.email}</span>
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp 2
                 </a>
-              ) : null}
+              </div>
 
-              {!primaryTel && !secondaryTel && !waDigits && (
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Verified showroom phone & WhatsApp numbers can be updated in the Admin Panel.
-                </p>
-              )}
+              <a
+                href={`mailto:${contacts.email}`}
+                className="flex items-center gap-2 text-xs text-slate-200 hover:text-eco-400 transition-colors pt-1"
+              >
+                <Mail className="w-4 h-4 text-electric-400 shrink-0" />
+                <span className="truncate">{contacts.email}</span>
+              </a>
 
               <button
                 type="button"
                 onClick={() => onOpenEnquiry && onOpenEnquiry()}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold px-4 py-2.5 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold px-4 py-2.5 transition-colors"
               >
                 <MessageSquare className="w-4 h-4 text-eco-400" />
-                Send Showroom Enquiry
+                Send Online Enquiry
               </button>
             </div>
           </div>

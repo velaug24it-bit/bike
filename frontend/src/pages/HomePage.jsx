@@ -1,91 +1,140 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, PhoneCall, MapPin, ShieldCheck, BatteryCharging } from 'lucide-react';
+import {
+  ArrowRight,
+  Phone,
+  MessageCircle,
+  Mail,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { useShowroom } from '../context/ShowroomContext';
+import { formatWaHref, getShowroomContacts } from '../utils/contact';
 
 export default function HomePage({ onOpenEnquiry }) {
   const { showroom } = useShowroom();
+  const contacts = getShowroomContacts(showroom);
+
+  const waHref = formatWaHref(
+    contacts.waPrimaryRaw,
+    'Hello NEW INDIA MOTORS, I would like to enquire about electric scooters.'
+  );
+
+  const mapsUrl =
+    showroom.googleMapsUrl ||
+    'https://www.google.com/maps/search/?api=1&query=New+India+Motors+South+Raja+Street+Chennimalai+638051+Tamil+Nadu+India';
 
   return (
     <main className="bg-navy-950">
-      {/* Full-Viewport Showroom Home Screen with Shop Image in Background */}
-      <section className="relative min-h-[calc(100vh-88px)] flex items-center overflow-hidden text-white">
-        {/* Background Shop Image */}
+      {/* Full-Viewport Showroom Front Showcase — Real Storefront Photo Unobstructed */}
+      <section className="relative min-h-[calc(100vh-100px)] flex flex-col justify-end overflow-hidden text-white">
+        {/* Real Showroom Front Image */}
         <img
-          src="/images/hero-ev-showroom.jpg"
-          alt="New India Motors Electric Scooter Showroom"
+          src="/images/showroom-front.jpg"
+          alt="NEW INDIA MOTORS Multi-Brand EV Bike Showroom, Chennimalai"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Balanced gradient scrim so left text is crisp while the showroom & scooter remain clearly visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-900/70 to-navy-950/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-navy-950/20" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        {/* Subtle bottom-only vignette so the top signboard and glass scooter display stay crystal clear */}
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/35 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-navy-950/35 to-transparent pointer-events-none" />
+
+        {/* Bottom-Anchored Frosted Glass Showroom Dock */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 pt-44 sm:pt-56">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="max-w-2xl space-y-5"
+            className="rounded-3xl bg-navy-950/80 backdrop-blur-xl border border-white/20 shadow-[0_24px_70px_rgba(4,10,23,0.7)] overflow-hidden"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 text-xs sm:text-sm font-semibold text-electric-400">
-              <MapPin className="w-4 h-4 text-eco-400" />
-              <span>
-                {showroom.showroomName || 'NEW INDIA MOTORS'} • Chennimalai, Tamil Nadu
-              </span>
-            </div>
+            {/* Fresh Showroom Green + Electric Blue Top Accent Bar */}
+            <div className="h-1 w-full bg-gradient-to-r from-eco-500 via-electric-400 to-eco-500" />
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              Discover Your Next{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-eco-400">
-                Electric Ride
-              </span>
-            </h1>
+            <div className="p-5 sm:p-7 lg:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              {/* Left: Showroom Identity & Headline */}
+              <div className="space-y-3 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-eco-500/20 border border-eco-400/40 px-3 py-1 text-[11px] sm:text-xs font-bold text-eco-300">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    {showroom.subtitle || 'Sales | Service | Spares'}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] sm:text-xs font-medium text-slate-200">
+                    <ShieldCheck className="w-3.5 h-3.5 text-electric-400" />
+                    Franklin Power+ • Warivo • BGAUSS
+                  </span>
+                </div>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-              Explore the latest electric scooters with smart technology and reliable performance at
-              Chennimalai&apos;s trusted EV dealership.
-            </p>
+                <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.12]">
+                  Discover Your Next{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-eco-400 via-electric-400 to-eco-300">
+                    Electric Ride
+                  </span>
+                </h1>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link
-                to="/brands"
-                className="inline-flex items-center gap-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-sm sm:text-base font-semibold px-7 py-3.5 shadow-lg shadow-electric-600/30 hover:-translate-y-0.5 transition-all"
-              >
-                Explore Brands
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                {/* Quick Clickable Contact & Location Strip */}
+                <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                  <a
+                    href={contacts.telPrimary}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 font-semibold text-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-eco-400" />
+                    {contacts.phonePrimary}
+                  </a>
+                  <a
+                    href={contacts.telSecondary}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 font-semibold text-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-electric-400" />
+                    {contacts.phoneSecondary}
+                  </a>
+                  <a
+                    href={`mailto:${contacts.email}`}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 font-semibold text-slate-100 transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-electric-400" />
+                    {contacts.email}
+                  </a>
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 font-semibold text-eco-300 transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    Chennimalai (Google Maps)
+                  </a>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry()}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm sm:text-base font-semibold px-6 py-3.5 backdrop-blur-md transition-all"
-              >
-                <PhoneCall className="w-4 h-4 text-eco-400" />
-                Contact Showroom
-              </button>
-            </div>
+              {/* Right: Action Buttons */}
+              <div className="flex flex-wrap sm:flex-nowrap lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <Link
+                  to="/brands"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-eco-500 to-electric-500 hover:from-eco-400 hover:to-electric-400 text-navy-950 font-extrabold text-sm sm:text-base px-6 py-3.5 shadow-lg shadow-eco-500/25 hover:-translate-y-0.5 transition-all"
+                >
+                  Explore Brands
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
 
-            <div className="pt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 text-xs sm:text-sm text-slate-200">
-              <span className="inline-flex items-center gap-2 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-eco-400" />
-                {showroom.subtitle || 'Sales | Service | Spares'}
-              </span>
-              <span className="inline-flex items-center gap-2 font-semibold">
-                <BatteryCharging className="w-4 h-4 text-electric-400" />
-                Franklin Power+ • Warivo • BGAUSS
-              </span>
-              <a
-                href={
-                  showroom.googleMapsUrl ||
-                  'https://www.google.com/maps/search/?api=1&query=New+India+Motors+South+Raja+Street+Chennimalai+638051+Tamil+Nadu+India'
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-eco-400 hover:text-eco-300 transition-colors"
-              >
-                <MapPin className="w-4 h-4" />
-                South Raja Street, Chennimalai (Google Maps)
-              </a>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-eco-600/90 hover:bg-eco-500 border border-eco-400/40 text-white font-semibold text-sm px-5 py-3.5 transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenEnquiry && onOpenEnquiry()}
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm px-5 py-3.5 transition-all"
+                >
+                  Enquire
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>

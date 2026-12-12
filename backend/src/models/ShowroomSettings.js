@@ -45,22 +45,22 @@ const showroomSettingsSchema = new mongoose.Schema(
     phonePrimary: {
       type: String,
       trim: true,
-      default: '',
+      default: '98657 50184',
     },
     phoneSecondary: {
       type: String,
       trim: true,
-      default: '',
+      default: '97860 00515',
     },
     whatsappNumber: {
       type: String,
       trim: true,
-      default: '',
+      default: '919865750184',
     },
     email: {
       type: String,
       trim: true,
-      default: '',
+      default: 'newindiamotors2026@gmail.com',
     },
     businessHours: {
       type: String,

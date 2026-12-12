@@ -94,9 +94,9 @@ export default function AboutPage({ onOpenEnquiry }) {
 
           <div className="lg:col-span-5">
             <img
-              src="/images/hero-light-showroom.jpg"
-              alt="New India Motors Showroom"
-              className="w-full h-72 object-cover rounded-2xl border border-slate-200 shadow-sm"
+              src="/images/showroom-front.jpg"
+              alt="NEW INDIA MOTORS Multi-Brand EV Bike Showroom, Chennimalai"
+              className="w-full h-72 object-cover rounded-2xl border border-slate-200 shadow-md"
             />
           </div>
         </div>

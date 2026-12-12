@@ -9,6 +9,8 @@ import {
   MessageSquare,
   CheckCircle2,
   AlertCircle,
+  Phone,
+  Mail,
 } from 'lucide-react';
 import { api, getErrorMessage } from '../services/api';
 import { useShowroom } from '../context/ShowroomContext';
@@ -16,6 +18,7 @@ import { DetailSkeleton } from '../components/Skeletons';
 import BackButton from '../components/BackButton';
 import Viewer360 from '../components/Viewer360';
 import Quick360Modal from '../components/Quick360Modal';
+import { formatWaHref, getShowroomContacts } from '../utils/contact';
 
 export default function ProductDetailPage({ onOpenEnquiry }) {
   const { idOrSlug } = useParams();
@@ -118,7 +121,7 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
     },
   ].filter((row) => row.value && String(row.value).trim() !== '');
 
-  const waDigits = (showroom.whatsappNumber || '').replace(/[^\d]/g, '');
+  const contacts = getShowroomContacts(showroom);
   const enquiryText = `Hello NEW INDIA MOTORS, I would like details for ${brand.name || ''} ${
     product.modelName
   }${activeVariant ? ` (${activeVariant.label})` : ''}.`;
@@ -311,35 +314,8 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
             )}
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenEnquiry &&
-                  onOpenEnquiry({
-                    brandId: brand._id,
-                    productId: product._id,
-                    productName: `${brand.name || ''} ${product.modelName}`.trim(),
-                    selectedVariant: activeVariant ? activeVariant.label : '',
-                  })
-                }
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 hover:bg-electric-600 text-white font-semibold px-6 py-3.5 shadow-md transition-colors"
-              >
-                <MessageSquare className="w-5 h-5" />
-                Enquire Now
-              </button>
-
-              {waDigits ? (
-                <a
-                  href={`https://wa.me/${waDigits}?text=${encodeURIComponent(enquiryText)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-eco-600 hover:bg-eco-500 text-white font-semibold px-6 py-3.5 shadow-md transition-colors"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  WhatsApp Enquiry
-                </a>
-              ) : (
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -351,12 +327,48 @@ export default function ProductDetailPage({ onOpenEnquiry }) {
                       selectedVariant: activeVariant ? activeVariant.label : '',
                     })
                   }
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 hover:bg-electric-600 text-white font-semibold px-6 py-3.5 shadow-md transition-colors"
+                >
+                  <MessageSquare className="w-5 h-5" />
+                  Enquire Now
+                </button>
+
+                <a
+                  href={formatWaHref(contacts.phonePrimary, enquiryText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-eco-600 hover:bg-eco-500 text-white font-semibold px-6 py-3.5 shadow-md transition-colors"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Request Callback / WhatsApp
-                </button>
-              )}
+                  WhatsApp ({contacts.phonePrimary})
+                </a>
+              </div>
+
+              <div className="flex flex-wrap gap-2 text-xs">
+                <a
+                  href={contacts.telPrimary}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-electric-500 px-3.5 py-2 font-semibold text-navy-900 transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-eco-600" />
+                  Call {contacts.phonePrimary}
+                </a>
+                <a
+                  href={contacts.telSecondary}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-electric-500 px-3.5 py-2 font-semibold text-navy-900 transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-electric-600" />
+                  Call {contacts.phoneSecondary}
+                </a>
+                <a
+                  href={`mailto:${contacts.email}?subject=${encodeURIComponent(
+                    `Enquiry: ${brand.name || ''} ${product.modelName}`
+                  )}&body=${encodeURIComponent(enquiryText)}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-electric-500 px-3.5 py-2 font-semibold text-navy-900 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-electric-600" />
+                  {contacts.email}
+                </a>
+              </div>
             </div>
           </div>
         </div>

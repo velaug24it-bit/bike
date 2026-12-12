@@ -54,7 +54,7 @@ export default function BrandsPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Brands Page Header */}
-      <section className="bg-white border-b border-slate-200/80 py-10 sm:py-12">
+      <section className="bg-gradient-to-b from-electric-50/50 via-white to-white border-b border-slate-200/80 py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-5">
             <BackButton fallbackTo="/" label="Back to Home" />

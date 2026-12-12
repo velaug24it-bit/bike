@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, X, Zap, ChevronRight, MapPin } from 'lucide-react';
+import { Menu, X, Zap, ChevronRight, MapPin, Phone, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useShowroom } from '../context/ShowroomContext';
+import { getShowroomContacts } from '../utils/contact';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { showroom } = useShowroom();
   const navigate = useNavigate();
+  const contacts = getShowroomContacts(showroom);
 
   const navItems = [
     { label: 'Home', to: '/' },
@@ -18,56 +20,83 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 glass-nav border-b border-slate-200/90 shadow-sm">
-      <div className="bg-navy-900 text-white text-xs py-1.5 px-4">
+      {/* Top Dealership Utility Bar */}
+      <div className="bg-navy-950 text-slate-200 text-xs py-1.5 px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold tracking-wide text-eco-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="font-bold tracking-wide text-eco-400">
               {showroom.subtitle || 'Sales | Service | Spares'}
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-slate-300">
+            <span className="hidden md:inline-flex items-center gap-1 text-slate-300">
               <MapPin className="w-3.5 h-3.5 text-electric-400" />
               South Raja Street, Chennimalai – 638051
             </span>
           </div>
-          <span className="italic text-slate-200 font-medium">
-            &ldquo;{showroom.tagline || 'Ride Smart... Live Better...'}&rdquo;
-          </span>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href={contacts.telPrimary}
+              className="inline-flex items-center gap-1 hover:text-eco-400 transition-colors font-semibold"
+            >
+              <Phone className="w-3 h-3 text-eco-400" />
+              {contacts.phonePrimary}
+            </a>
+            <a
+              href={contacts.telSecondary}
+              className="hidden sm:inline-flex items-center gap-1 hover:text-electric-400 transition-colors font-semibold"
+            >
+              <Phone className="w-3 h-3 text-electric-400" />
+              {contacts.phoneSecondary}
+            </a>
+            <a
+              href={`mailto:${contacts.email}`}
+              className="hidden lg:inline-flex items-center gap-1 hover:text-white transition-colors"
+            >
+              <Mail className="w-3 h-3 text-electric-400" />
+              {contacts.email}
+            </a>
+            <span className="hidden xl:inline italic text-slate-400">
+              &ldquo;{showroom.tagline || 'Ride Smart... Live Better...'}&rdquo;
+            </span>
+          </div>
         </div>
       </div>
 
+      {/* Main Sticky Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-3">
-          {/* Showroom Logo & Name */}
+          {/* Showroom Logo & Brand */}
           <Link
             to="/"
             className="flex items-center gap-3 group"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-900 via-navy-700 to-electric-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-              <Zap className="w-6 h-6 text-eco-400 fill-eco-400/20" />
+            <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-950 via-navy-800 to-electric-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform ring-1 ring-white/20">
+              <Zap className="w-6 h-6 text-eco-400 fill-eco-400/25" />
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-eco-400 ring-2 ring-white" />
             </div>
             <div>
-              <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-900 leading-none">
+              <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-950 leading-none">
                 {showroom.showroomName || 'NEW INDIA MOTORS'}
               </div>
-              <div className="text-[11px] font-semibold text-electric-600 tracking-wider uppercase mt-1">
-                {showroom.subtitle || 'Sales | Service | Spares'}
+              <div className="text-[11px] font-bold text-electric-600 tracking-wider uppercase mt-1">
+                Multi-Brand EV Showroom • Chennimalai
               </div>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7">
+          {/* Desktop Navigation Pills */}
+          <nav className="hidden md:flex items-center gap-2">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `text-sm font-semibold transition-colors ${
+                  `px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
                     isActive
-                      ? 'text-electric-600'
-                      : 'text-slate-700 hover:text-electric-600'
+                      ? 'bg-navy-900 text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-navy-900'
                   }`
                 }
               >
@@ -80,7 +109,7 @@ export default function Header() {
                 setMobileOpen(false);
                 navigate('/brands');
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 hover:bg-electric-600 text-white text-sm font-semibold px-5 py-2.5 shadow-sm hover:shadow-md transition-all"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-eco-600 to-electric-600 hover:from-eco-500 hover:to-electric-500 text-white text-sm font-bold px-5 py-2.5 shadow-md shadow-electric-600/20 hover:-translate-y-0.5 transition-all"
             >
               Explore Scooters
               <ChevronRight className="w-4 h-4" />
@@ -118,7 +147,7 @@ export default function Header() {
                   className={({ isActive }) =>
                     `block w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
                       isActive
-                        ? 'bg-electric-50 text-electric-700'
+                        ? 'bg-navy-900 text-white'
                         : 'text-slate-800 hover:bg-slate-100 hover:text-electric-600'
                     }`
                   }
@@ -132,7 +161,7 @@ export default function Header() {
                   setMobileOpen(false);
                   navigate('/brands');
                 }}
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 text-white text-base font-semibold px-5 py-3 shadow-sm"
+                className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-eco-600 to-electric-600 text-white text-base font-bold px-5 py-3 shadow-sm"
               >
                 Explore Scooters
                 <ChevronRight className="w-4 h-4" />

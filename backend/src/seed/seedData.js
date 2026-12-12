@@ -260,7 +260,7 @@ async function seedCatalog({ force = false } = {}) {
     bannerImage: '/images/franklin-scooter.jpg',
     tagline: 'Dependable Everyday Electric Mobility',
     description:
-      'Practical electric scooters available in five verified Lead Acid and Lithium battery configurations starting from ₹45,000.',
+      'Practical electric scooters available in five verified Lead Acid and Lithium battery configurations.',
     warrantyInfo: [],
     additionalCharges: [],
   });
@@ -298,7 +298,7 @@ async function seedCatalog({ force = false } = {}) {
     bannerImage: '/images/bgauss-scooter.jpg',
     tagline: 'Engineered Electric Commuters',
     description:
-      'Explore the Oowah and C12 Max lineup at New India Motors. Contact our Chennimalai showroom for verified pricing and availability.',
+      'Explore the Oowah and C12 Max lineup at New India Motors. Visit or contact our Chennimalai showroom for availability and test rides.',
     warrantyInfo: [],
     additionalCharges: [],
   });

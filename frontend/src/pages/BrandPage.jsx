@@ -168,7 +168,12 @@ export default function BrandPage({ onOpenEnquiry }) {
                 <p className="text-electric-700 font-semibold mt-1.5 text-base">{brand.tagline}</p>
               )}
               <p className="mt-2.5 text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
-                {brand.description}
+                {(brand.description || '')
+                  .replace(/\s*starting from\s*₹[\d,]+/gi, '')
+                  .replace(
+                    /\s*for verified pricing and availability/gi,
+                    ' for showroom availability and test rides'
+                  )}
               </p>
             </div>
 

@@ -21,7 +21,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 glass-nav border-b border-slate-200/90 shadow-sm">
       {/* Top Dealership Utility Bar */}
-      <div className="bg-navy-950 text-slate-200 text-xs py-1.5 px-4 border-b border-white/10">
+      <div className="bg-navy-950 text-slate-200 text-xs py-1 px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-bold tracking-wide text-eco-400">
@@ -64,7 +64,7 @@ export default function Header() {
 
       {/* Main Sticky Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between py-3">
+        <div className="flex items-center justify-between py-2">
           {/* Showroom Logo & Brand */}
           <Link
             to="/"

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nimBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081328" />
+      <stop offset="55%" stop-color="#0f2952" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="nimAccent" x1="12" y1="48" x2="54" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Showroom Emblem Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#nimBg)" stroke="url(#nimAccent)" stroke-width="2.2" />
+
+  <!-- Subtle EV Charge Bolt Accent -->
+  <path
+    d="M34 11L27 21H32.5L30.5 29L38 18.5H32.5L34 11Z"
+    fill="#34d399"
+  />
+
+  <!-- Sleek Electric Scooter Silhouette -->
+  <!-- Rear body & seat -->
+  <path
+    d="M14 34C14 30.5 17 28 21.5 28H29C31 28 32.5 29.5 32.5 31.5V35.5C32.5 38 30.5 40 28 40H18.5C15.8 40 14 37.5 14 34Z"
+    fill="#FFFFFF"
+  />
+  <!-- Floorboard & front apron -->
+  <path
+    d="M27.5 39H39.5L43 24.5C43.3 23.2 44.3 22 45.8 22H48.5C49.6 22 50.5 22.9 50.5 24C50.5 25.1 49.6 26 48.5 26H46.8L43.5 39.5C43 41.3 41.4 42.5 39.5 42.5H27.5V39Z"
+    fill="#FFFFFF"
+  />
+  <!-- Headlight glow -->
+  <circle cx="50.5" cy="24" r="2.2" fill="#34d399" />
+
+  <!-- Front fork -->
+  <path d="M44.5 33L49.5 45" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Rear wheel -->
+  <circle cx="20" cy="46" r="7" fill="#081328" stroke="#FFFFFF" stroke-width="3" />
+  <circle cx="20" cy="46" r="2.4" fill="#34d399" />
+
+  <!-- Front wheel -->
+  <circle cx="49" cy="46" r="7" fill="#081328" stroke="#FFFFFF" stroke-width="3" />
+  <circle cx="49" cy="46" r="2.4" fill="#34d399" />
+</svg>

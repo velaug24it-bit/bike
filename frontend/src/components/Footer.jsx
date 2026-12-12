@@ -5,7 +5,6 @@ import {
   MessageCircle,
   ExternalLink,
   Mail,
-  Zap,
   ShieldCheck,
   MessageSquare,
 } from 'lucide-react';
@@ -28,9 +27,11 @@ export default function Footer({ onOpenEnquiry }) {
           {/* 1. Showroom Identity & Address */}
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-600/30 to-eco-500/20 border border-electric-500/30 flex items-center justify-center">
-                <Zap className="w-5 h-5 text-eco-400" />
-              </div>
+              <img
+                src="/logo.svg"
+                alt="NEW INDIA MOTORS Logo"
+                className="w-10 h-10 rounded-xl shadow-sm object-contain"
+              />
               <div>
                 <h3 className="font-display font-bold text-lg text-white leading-tight">
                   {showroom.showroomName || 'NEW INDIA MOTORS'}

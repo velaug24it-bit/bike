@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, X, Zap, ChevronRight, MapPin, Phone, Mail } from 'lucide-react';
+import { Menu, X, ChevronRight, MapPin, Phone, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useShowroom } from '../context/ShowroomContext';
 import { getShowroomContacts } from '../utils/contact';
@@ -71,10 +71,11 @@ export default function Header() {
             className="flex items-center gap-3 group"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-950 via-navy-800 to-electric-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform ring-1 ring-white/20">
-              <Zap className="w-6 h-6 text-eco-400 fill-eco-400/25" />
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-eco-400 ring-2 ring-white" />
-            </div>
+            <img
+              src="/logo.svg"
+              alt="NEW INDIA MOTORS Electric Scooter Logo"
+              className="w-11 h-11 rounded-xl shadow-md group-hover:scale-105 transition-transform object-contain"
+            />
             <div>
               <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-950 leading-none">
                 {showroom.showroomName || 'NEW INDIA MOTORS'}

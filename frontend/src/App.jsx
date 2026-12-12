@@ -50,10 +50,16 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div
+      className={
+        isHomePage
+          ? 'h-[100dvh] flex flex-col overflow-hidden bg-navy-950'
+          : 'min-h-screen flex flex-col bg-slate-50'
+      }
+    >
       <ScrollToTop />
       <Header />
-      <div className="flex-1">
+      <div className={isHomePage ? 'flex-1 min-h-0 flex flex-col' : 'flex-1'}>
         <Routes>
           <Route path="/" element={<HomePage onOpenEnquiry={openEnquiry} />} />
           <Route path="/brands" element={<BrandsPage />} />

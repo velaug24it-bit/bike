@@ -24,22 +24,20 @@ export default function HomePage({ onOpenEnquiry }) {
 
   return (
     <main className="bg-navy-950 min-h-[calc(100vh-96px)] flex flex-col justify-between text-white">
-      {/* Unobstructed Full Showroom Front Photograph — Zero Overlays Covering Bikes */}
-      <section className="flex-1 flex items-center justify-center bg-navy-950 px-0 sm:px-4 pt-2 sm:pt-4">
-        <div className="w-full max-w-7xl mx-auto">
-          <img
-            src="/images/showroom-front.jpg"
-            alt="NEW INDIA MOTORS Multi-Brand EV Bike Showroom, Chennimalai"
-            className="w-full h-auto max-h-[calc(100vh-205px)] object-contain mx-auto sm:rounded-2xl shadow-2xl"
-          />
-        </div>
+      {/* Full Edge-to-Edge Showroom Front Photograph — Zero Side Gaps & Zero Overlays */}
+      <section className="flex-1 w-full bg-navy-950 overflow-hidden">
+        <img
+          src="/images/showroom-front.jpg"
+          alt="NEW INDIA MOTORS Multi-Brand EV Bike Showroom, Chennimalai"
+          className="block w-full h-[58vh] sm:h-[calc(100vh-178px)] object-cover object-[center_52%]"
+        />
       </section>
 
       {/* Slim Action Bar Placed BELOW the Image (Never Overlapping the Showroom) */}
       <section className="border-t border-white/10 bg-navy-950/95 backdrop-blur-md">
         <div className="h-0.5 w-full bg-gradient-to-r from-eco-500 via-electric-400 to-eco-500" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:pr-44 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 lg:pr-44 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="space-y-1">
             <h1 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
               Discover Your Next{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-eco-400 to-electric-400">

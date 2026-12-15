@@ -390,6 +390,7 @@ async function seedCatalog({ force = false } = {}) {
     const isCrx = model.slug === 'warivo-crx-rto';
     const isAero = model.slug === 'warivo-aero-rto';
     const isPanzer = model.slug === 'warivo-panzer';
+    const isMajesty = model.slug === 'warivo-majesty';
     const baseVariant = variants[0];
     return {
       brandId: warivoBrand._id,
@@ -406,7 +407,14 @@ async function seedCatalog({ force = false } = {}) {
       warranty:
         'Graphene battery: 2 years | Lithium battery: 3 years | Motor: 3 years | Controller: 1 year | Charger: 1 year',
       colors: [],
-      images: isPanzer
+      images: isMajesty
+        ? [
+            '/images/warivo-majesty/left.jpg',
+            '/images/warivo-majesty/front.jpg',
+            '/images/warivo-majesty/right.jpg',
+            '/images/warivo-majesty/rear.jpg',
+          ]
+        : isPanzer
         ? [
             '/images/warivo-panzer/left.jpg',
             '/images/warivo-panzer/front.jpg',
@@ -438,7 +446,14 @@ async function seedCatalog({ force = false } = {}) {
             '/images/warivo-nova-edge/side-rear.jpg',
           ]
         : ['/images/warivo-scooter.jpg'],
-      images360: isPanzer
+      images360: isMajesty
+        ? [
+            '/images/warivo-majesty/front.jpg',
+            '/images/warivo-majesty/right.jpg',
+            '/images/warivo-majesty/rear.jpg',
+            '/images/warivo-majesty/left.jpg',
+          ]
+        : isPanzer
         ? [
             '/images/warivo-panzer/front.jpg',
             '/images/warivo-panzer/right.jpg',

@@ -471,6 +471,7 @@ async function seedCatalog({ force = false } = {}) {
   // Seed BGAUSS 5 models (Contact for Price, no invented specs)
   const bgaussDocs = BGAUSS_MODELS.map((model) => {
     const isOowahMax = model.slug === 'bgauss-oowah-max';
+    const isC12MaxR = model.slug === 'bgauss-c12-max-r';
     return {
       brandId: bgaussBrand._id,
       modelName: model.modelName,
@@ -485,14 +486,26 @@ async function seedCatalog({ force = false } = {}) {
       chargingInfo: '',
       warranty: '',
       colors: [],
-      images: isOowahMax
+      images: isC12MaxR
+        ? [
+            '/images/bgauss-c12-max-r/front-left.jpg',
+            '/images/bgauss-c12-max-r/side-right.jpg',
+            '/images/bgauss-c12-max-r/rear.jpg',
+          ]
+        : isOowahMax
         ? [
             '/images/bgauss-oowah-max/left-front.jpg',
             '/images/bgauss-oowah-max/right-front.jpg',
             '/images/bgauss-oowah-max/rear.jpg',
           ]
         : ['/images/bgauss-scooter.jpg'],
-      images360: isOowahMax
+      images360: isC12MaxR
+        ? [
+            '/images/bgauss-c12-max-r/front-left.jpg',
+            '/images/bgauss-c12-max-r/side-right.jpg',
+            '/images/bgauss-c12-max-r/rear.jpg',
+          ]
+        : isOowahMax
         ? [
             '/images/bgauss-oowah-max/left-front.jpg',
             '/images/bgauss-oowah-max/right-front.jpg',

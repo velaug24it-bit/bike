@@ -391,6 +391,7 @@ async function seedCatalog({ force = false } = {}) {
     const isAero = model.slug === 'warivo-aero-rto';
     const isPanzer = model.slug === 'warivo-panzer';
     const isMajesty = model.slug === 'warivo-majesty';
+    const isEdgeSports = model.slug === 'warivo-edge-sports';
     const baseVariant = variants[0];
     return {
       brandId: warivoBrand._id,
@@ -439,6 +440,11 @@ async function seedCatalog({ force = false } = {}) {
             '/images/warivo-nova-x-sports/front.png',
             '/images/warivo-nova-x-sports/side-right.jpg',
           ]
+        : isEdgeSports
+        ? [
+            '/images/warivo-edge-sports/side-left.jpg',
+            '/images/warivo-edge-sports/front.jpg',
+          ]
         : isNovaOrEdge
         ? [
             '/images/warivo-nova-edge/side-front.jpg',
@@ -477,6 +483,11 @@ async function seedCatalog({ force = false } = {}) {
             '/images/warivo-nova-x-sports/front.png',
             '/images/warivo-nova-x-sports/side-right.jpg',
             '/images/warivo-nova-x-sports/side-left.jpg',
+          ]
+        : isEdgeSports
+        ? [
+            '/images/warivo-edge-sports/front.jpg',
+            '/images/warivo-edge-sports/side-left.jpg',
           ]
         : isNovaOrEdge
         ? [

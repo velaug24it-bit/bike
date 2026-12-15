@@ -16,6 +16,7 @@ import { api, getErrorMessage, resolveMediaUrl } from '../services/api';
 import { CardSkeleton } from '../components/Skeletons';
 import BackButton from '../components/BackButton';
 import Quick360Modal from '../components/Quick360Modal';
+import SmartVehicleImage from '../components/SmartVehicleImage';
 
 export default function BrandPage({ onOpenEnquiry }) {
   const { brandSlug } = useParams();
@@ -179,12 +180,8 @@ export default function BrandPage({ onOpenEnquiry }) {
 
             {bannerSrc && (
               <div className="lg:col-span-5">
-                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-soft h-52 sm:h-60">
-                  <img
-                    src={bannerSrc}
-                    alt={`${brand.name} showcase`}
-                    className="w-full h-full object-cover"
-                  />
+                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-soft h-56 sm:h-64">
+                  <SmartVehicleImage src={bannerSrc} alt={`${brand.name} showcase`} />
                 </div>
               </div>
             )}
@@ -301,17 +298,13 @@ export default function BrandPage({ onOpenEnquiry }) {
                   key={product._id}
                   className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative h-56 bg-[#e9eaec] overflow-hidden">
+                  <div className="relative h-64 bg-slate-100 border-b border-slate-100 overflow-hidden">
                     <Link
                       to={`/products/${product.slug || product._id}`}
                       className="block w-full h-full"
                     >
                       {imgUrl ? (
-                        <img
-                          src={imgUrl}
-                          alt={product.modelName}
-                          className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                        />
+                        <SmartVehicleImage src={imgUrl} alt={product.modelName} hoverZoom />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
                           <Battery className="w-10 h-10 mb-2 opacity-40" />

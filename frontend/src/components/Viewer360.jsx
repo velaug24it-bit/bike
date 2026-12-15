@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { resolveMediaUrl } from '../services/api';
+import SmartVehicleImage from './SmartVehicleImage';
 
 function normalizeAngle(deg) {
   const mod = deg % 360;
@@ -168,13 +169,13 @@ export default function Viewer360({
 
         {/* Vehicle Frame */}
         {frames.length > 0 ? (
-          <div className="w-full h-full flex items-center justify-center p-2 sm:p-4">
-            <img
+          <div className="w-full h-full flex items-center justify-center">
+            <SmartVehicleImage
               src={frames[activeFrameIdx]}
               alt={`${alt} - ${Math.round(angle)}° view`}
               draggable={false}
               style={{ transform: transformCss }}
-              className="w-full h-full object-contain transition-transform duration-75 will-change-transform drop-shadow-xl"
+              className="transition-transform duration-75 will-change-transform drop-shadow-xl"
             />
           </div>
         ) : (

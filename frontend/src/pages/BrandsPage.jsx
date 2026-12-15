@@ -12,6 +12,7 @@ import { resolveMediaUrl } from '../services/api';
 import { CardSkeleton } from '../components/Skeletons';
 import BackButton from '../components/BackButton';
 import Quick360Modal from '../components/Quick360Modal';
+import SmartVehicleImage from '../components/SmartVehicleImage';
 
 function cleanBrandDescription(text) {
   if (!text) return '';
@@ -99,13 +100,13 @@ export default function BrandsPage() {
                     key={brand._id}
                     className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                   >
-                    <div className="relative h-52 sm:h-56 bg-slate-100 overflow-hidden">
+                    <div className="relative h-56 sm:h-60 bg-slate-100 border-b border-slate-100 overflow-hidden">
                       <Link to={`/brands/${brand.slug}`} className="block w-full h-full">
                         {cardImage ? (
-                          <img
+                          <SmartVehicleImage
                             src={cardImage}
                             alt={`${brand.name} electric scooter`}
-                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            hoverZoom
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400">
@@ -188,12 +189,12 @@ export default function BrandsPage() {
                   key={brand._id}
                   className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col"
                 >
-                  <div className="relative h-52 bg-slate-100 overflow-hidden">
+                  <div className="relative h-56 bg-slate-100 border-b border-slate-100 overflow-hidden">
                     {brand.image ? (
-                      <img
+                      <SmartVehicleImage
                         src={resolveMediaUrl(brand.image)}
                         alt={brand.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        hoverZoom
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-slate-400">

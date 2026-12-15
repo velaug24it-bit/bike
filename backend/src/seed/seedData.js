@@ -256,8 +256,8 @@ async function seedCatalog({ force = false } = {}) {
     slotOrder: 1,
     isConfigured: true,
     active: true,
-    image: '/images/franklin-scooter.jpg',
-    bannerImage: '/images/franklin-scooter.jpg',
+    image: '/images/franklin/left.jpg',
+    bannerImage: '/images/franklin/left.jpg',
     tagline: 'Dependable Everyday Electric Mobility',
     description:
       'Practical electric scooters available in five verified Lead Acid and Lithium battery configurations.',
@@ -346,12 +346,17 @@ async function seedCatalog({ force = false } = {}) {
     chargingInfo: '',
     warranty: '',
     colors: [],
-    images: ['/images/franklin-scooter.jpg'],
+    images: [
+      '/images/franklin/left.jpg',
+      '/images/franklin/front.jpg',
+      '/images/franklin/right.jpg',
+      '/images/franklin/rear.jpg',
+    ],
     images360: [
-      '/images/franklin-scooter.jpg',
-      '/images/scooter-side.jpg',
-      '/images/scooter-rear.jpg',
-      '/images/scooter-right.jpg',
+      '/images/franklin/front.jpg',
+      '/images/franklin/right.jpg',
+      '/images/franklin/rear.jpg',
+      '/images/franklin/left.jpg',
     ],
     features: [
       `${item.batteryType} Battery (${item.batteryCapacity})`,

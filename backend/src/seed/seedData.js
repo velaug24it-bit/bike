@@ -472,6 +472,7 @@ async function seedCatalog({ force = false } = {}) {
   const bgaussDocs = BGAUSS_MODELS.map((model) => {
     const isOowahMax = model.slug === 'bgauss-oowah-max';
     const isC12MaxR = model.slug === 'bgauss-c12-max-r';
+    const isC12Max2 = model.slug === 'bgauss-c12-max-2-0';
     return {
       brandId: bgaussBrand._id,
       modelName: model.modelName,
@@ -486,7 +487,13 @@ async function seedCatalog({ force = false } = {}) {
       chargingInfo: '',
       warranty: '',
       colors: [],
-      images: isC12MaxR
+      images: isC12Max2
+        ? [
+            '/images/bgauss-c12-max-2-0/front.jpg',
+            '/images/bgauss-c12-max-2-0/side-right.jpg',
+            '/images/bgauss-c12-max-2-0/side-left.jpg',
+          ]
+        : isC12MaxR
         ? [
             '/images/bgauss-c12-max-r/front-left.jpg',
             '/images/bgauss-c12-max-r/side-right.jpg',
@@ -499,7 +506,13 @@ async function seedCatalog({ force = false } = {}) {
             '/images/bgauss-oowah-max/rear.jpg',
           ]
         : ['/images/bgauss-scooter.jpg'],
-      images360: isC12MaxR
+      images360: isC12Max2
+        ? [
+            '/images/bgauss-c12-max-2-0/front.jpg',
+            '/images/bgauss-c12-max-2-0/side-right.jpg',
+            '/images/bgauss-c12-max-2-0/side-left.jpg',
+          ]
+        : isC12MaxR
         ? [
             '/images/bgauss-c12-max-r/front-left.jpg',
             '/images/bgauss-c12-max-r/side-right.jpg',

@@ -385,7 +385,8 @@ async function seedCatalog({ force = false } = {}) {
       };
     });
 
-    const isNovaOrEdge = model.slug === 'warivo-edge' || model.slug === 'warivo-nova-s';
+    const isEdge = model.slug === 'warivo-edge';
+    const isNovaS = model.slug === 'warivo-nova-s';
     const isNovaXSports = model.slug === 'warivo-nova-x-sports';
     const isCrx = model.slug === 'warivo-crx-rto';
     const isAero = model.slug === 'warivo-aero-rto';
@@ -445,7 +446,13 @@ async function seedCatalog({ force = false } = {}) {
             '/images/warivo-edge-sports/side-left.jpg',
             '/images/warivo-edge-sports/front.jpg',
           ]
-        : isNovaOrEdge
+        : isNovaS
+        ? [
+            '/images/warivo-nova-s/right-front.jpg',
+            '/images/warivo-nova-s/left-front.jpg',
+            '/images/warivo-nova-s/side-left.jpg',
+          ]
+        : isEdge
         ? [
             '/images/warivo-nova-edge/side-front.jpg',
             '/images/warivo-nova-edge/front.png',
@@ -489,7 +496,13 @@ async function seedCatalog({ force = false } = {}) {
             '/images/warivo-edge-sports/front.jpg',
             '/images/warivo-edge-sports/side-left.jpg',
           ]
-        : isNovaOrEdge
+        : isNovaS
+        ? [
+            '/images/warivo-nova-s/right-front.jpg',
+            '/images/warivo-nova-s/left-front.jpg',
+            '/images/warivo-nova-s/side-left.jpg',
+          ]
+        : isEdge
         ? [
             '/images/warivo-nova-edge/front.png',
             '/images/warivo-nova-edge/side-front.jpg',

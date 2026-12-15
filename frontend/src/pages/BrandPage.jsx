@@ -348,7 +348,7 @@ export default function BrandPage({ onOpenEnquiry }) {
                         RTO Model
                       </span>
                     )}
-                    {brand.slug === 'bgauss' && (
+                    {brand.slug === 'bgauss' && imgUrl?.includes('bgauss-scooter.jpg') && (
                       <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-white/90 text-[10px] font-semibold text-slate-600 px-2 py-0.5 border border-slate-200 pointer-events-none">
                         Showroom preview • Configurable in Admin
                       </span>

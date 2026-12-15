@@ -469,34 +469,49 @@ async function seedCatalog({ force = false } = {}) {
   });
 
   // Seed BGAUSS 5 models (Contact for Price, no invented specs)
-  const bgaussDocs = BGAUSS_MODELS.map((model) => ({
-    brandId: bgaussBrand._id,
-    modelName: model.modelName,
-    slug: model.slug,
-    description: `BGAUSS ${model.modelName} electric scooter. Verified showroom pricing and detailed technical specifications are available on enquiry.`,
-    price: null,
-    priceDisplay: 'Contact for Price',
-    batteryType: '',
-    batteryCapacity: '',
-    motorPower: '',
-    mileage: '',
-    chargingInfo: '',
-    warranty: '',
-    colors: [],
-    images: ['/images/bgauss-scooter.jpg'],
-    images360: [
-      '/images/bgauss-scooter.jpg',
-      '/images/scooter-side.jpg',
-      '/images/scooter-rear.jpg',
-      '/images/scooter-right.jpg',
-    ],
-    features: [],
-    variants: [],
-    additionalCharges: [],
-    isRtoRequired: false,
-    available: true,
-    displayOrder: model.displayOrder,
-  }));
+  const bgaussDocs = BGAUSS_MODELS.map((model) => {
+    const isOowahMax = model.slug === 'bgauss-oowah-max';
+    return {
+      brandId: bgaussBrand._id,
+      modelName: model.modelName,
+      slug: model.slug,
+      description: `BGAUSS ${model.modelName} electric scooter. Verified showroom pricing and detailed technical specifications are available on enquiry.`,
+      price: null,
+      priceDisplay: 'Contact for Price',
+      batteryType: '',
+      batteryCapacity: '',
+      motorPower: '',
+      mileage: '',
+      chargingInfo: '',
+      warranty: '',
+      colors: [],
+      images: isOowahMax
+        ? [
+            '/images/bgauss-oowah-max/left-front.jpg',
+            '/images/bgauss-oowah-max/right-front.jpg',
+            '/images/bgauss-oowah-max/rear.jpg',
+          ]
+        : ['/images/bgauss-scooter.jpg'],
+      images360: isOowahMax
+        ? [
+            '/images/bgauss-oowah-max/left-front.jpg',
+            '/images/bgauss-oowah-max/right-front.jpg',
+            '/images/bgauss-oowah-max/rear.jpg',
+          ]
+        : [
+            '/images/bgauss-scooter.jpg',
+            '/images/scooter-side.jpg',
+            '/images/scooter-rear.jpg',
+            '/images/scooter-right.jpg',
+          ],
+      features: [],
+      variants: [],
+      additionalCharges: [],
+      isRtoRequired: false,
+      available: true,
+      displayOrder: model.displayOrder,
+    };
+  });
 
   await Product.insertMany([...franklinDocs, ...warivoDocs, ...bgaussDocs]);
   console.log('[Seed] Seeded 6 brand slots and 18 verified product entries');

@@ -505,6 +505,7 @@ async function seedCatalog({ force = false } = {}) {
 
   // Seed BGAUSS 5 models (Contact for Price, no invented specs)
   const bgaussDocs = BGAUSS_MODELS.map((model) => {
+    const isOowahEx = model.slug === 'bgauss-oowah-ex';
     const isOowahMax = model.slug === 'bgauss-oowah-max';
     const isC12MaxR = model.slug === 'bgauss-c12-max-r';
     const isC12Max2 = model.slug === 'bgauss-c12-max-2-0';
@@ -548,6 +549,13 @@ async function seedCatalog({ force = false } = {}) {
             '/images/bgauss-oowah-max/right-front.jpg',
             '/images/bgauss-oowah-max/rear.jpg',
           ]
+        : isOowahEx
+        ? [
+            '/images/bgauss-oowah-ex/left.jpg',
+            '/images/bgauss-oowah-ex/front.jpg',
+            '/images/bgauss-oowah-ex/right.jpg',
+            '/images/bgauss-oowah-ex/rear.jpg',
+          ]
         : ['/images/bgauss-scooter.jpg'],
       images360: isC12Max3
         ? [
@@ -572,6 +580,13 @@ async function seedCatalog({ force = false } = {}) {
             '/images/bgauss-oowah-max/left-front.jpg',
             '/images/bgauss-oowah-max/right-front.jpg',
             '/images/bgauss-oowah-max/rear.jpg',
+          ]
+        : isOowahEx
+        ? [
+            '/images/bgauss-oowah-ex/front.jpg',
+            '/images/bgauss-oowah-ex/right.jpg',
+            '/images/bgauss-oowah-ex/rear.jpg',
+            '/images/bgauss-oowah-ex/left.jpg',
           ]
         : [
             '/images/bgauss-scooter.jpg',

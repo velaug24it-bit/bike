@@ -380,6 +380,7 @@ async function seedCatalog({ force = false } = {}) {
       };
     });
 
+    const isNovaOrEdge = model.slug === 'warivo-edge' || model.slug === 'warivo-nova-s';
     const baseVariant = variants[0];
     return {
       brandId: warivoBrand._id,
@@ -396,13 +397,25 @@ async function seedCatalog({ force = false } = {}) {
       warranty:
         'Graphene battery: 2 years | Lithium battery: 3 years | Motor: 3 years | Controller: 1 year | Charger: 1 year',
       colors: [],
-      images: ['/images/warivo-scooter.jpg'],
-      images360: [
-        '/images/warivo-scooter.jpg',
-        '/images/scooter-right.jpg',
-        '/images/scooter-rear.jpg',
-        '/images/scooter-side.jpg',
-      ],
+      images: isNovaOrEdge
+        ? [
+            '/images/warivo-nova-edge/side-front.jpg',
+            '/images/warivo-nova-edge/front.png',
+            '/images/warivo-nova-edge/side-rear.jpg',
+          ]
+        : ['/images/warivo-scooter.jpg'],
+      images360: isNovaOrEdge
+        ? [
+            '/images/warivo-nova-edge/front.png',
+            '/images/warivo-nova-edge/side-front.jpg',
+            '/images/warivo-nova-edge/side-rear.jpg',
+          ]
+        : [
+            '/images/warivo-scooter.jpg',
+            '/images/scooter-right.jpg',
+            '/images/scooter-rear.jpg',
+            '/images/scooter-side.jpg',
+          ],
       features: [
         '5 selectable battery configurations (Graphene & Lithium)',
         'Up to 250 km claimed riding range (5.4 kW Lithium)',

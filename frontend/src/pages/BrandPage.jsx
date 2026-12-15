@@ -301,7 +301,7 @@ export default function BrandPage({ onOpenEnquiry }) {
                   key={product._id}
                   className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative h-56 bg-slate-100 overflow-hidden">
+                  <div className="relative h-56 bg-[#e9eaec] overflow-hidden">
                     <Link
                       to={`/products/${product.slug || product._id}`}
                       className="block w-full h-full"
@@ -310,7 +310,7 @@ export default function BrandPage({ onOpenEnquiry }) {
                         <img
                           src={imgUrl}
                           alt={product.modelName}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">

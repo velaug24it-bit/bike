@@ -180,7 +180,7 @@ export default function BrandPage({ onOpenEnquiry }) {
 
             {bannerSrc && (
               <div className="lg:col-span-5">
-                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-soft h-56 sm:h-64">
+                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-soft aspect-[4/3]">
                   <SmartVehicleImage src={bannerSrc} alt={`${brand.name} showcase`} />
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function BrandPage({ onOpenEnquiry }) {
                   key={product._id}
                   className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative h-64 bg-slate-100 border-b border-slate-100 overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-slate-100 border-b border-slate-100 overflow-hidden">
                     <Link
                       to={`/products/${product.slug || product._id}`}
                       className="block w-full h-full"

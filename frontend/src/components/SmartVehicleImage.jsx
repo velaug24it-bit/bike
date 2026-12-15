@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Displays a vehicle photograph fitted cleanly inside a fixed box without
- * blank sidebars. Landscape photos cover edge-to-edge; portrait/square photos
- * stay uncropped while an ambient blurred extension of the same photo fills
- * both sides seamlessly.
+ * Displays a vehicle photograph fitted cleanly edge-to-edge inside its box.
+ * Landscape (4:3 / 3:2) photos render with crisp `object-cover` and no sidebars.
+ * Portrait angles (if any appear inside 360° spin) stay centered uncropped
+ * while seamlessly feathering into a matching ambient showroom backdrop.
  */
 export default function SmartVehicleImage({
   src,
@@ -14,16 +14,16 @@ export default function SmartVehicleImage({
   draggable = true,
   hoverZoom = false,
 }) {
-  const [isLandscape, setIsLandscape] = useState(false);
+  const [isLandscape, setIsLandscape] = useState(true);
 
   useEffect(() => {
-    setIsLandscape(false);
+    setIsLandscape(true);
   }, [src]);
 
   const handleLoad = (e) => {
     const { naturalWidth, naturalHeight } = e.currentTarget;
     if (naturalWidth && naturalHeight) {
-      setIsLandscape(naturalWidth / naturalHeight >= 1.2);
+      setIsLandscape(naturalWidth / naturalHeight >= 1.15);
     }
   };
 
@@ -42,8 +42,9 @@ export default function SmartVehicleImage({
     );
   }
 
+  // Portrait (3:4) inside a 4:3 box sits horizontally at ~22%..78%; feather across that edge
   const featherMask =
-    'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)';
+    'linear-gradient(to right, transparent 20%, black 34%, black 66%, transparent 80%)';
 
   return (
     <div className="relative w-full h-full overflow-hidden">

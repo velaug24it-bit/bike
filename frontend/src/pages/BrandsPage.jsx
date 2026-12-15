@@ -100,7 +100,7 @@ export default function BrandsPage() {
                     key={brand._id}
                     className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col"
                   >
-                    <div className="relative h-56 sm:h-60 bg-slate-100 border-b border-slate-100 overflow-hidden">
+                    <div className="relative aspect-[4/3] bg-slate-100 border-b border-slate-100 overflow-hidden">
                       <Link to={`/brands/${brand.slug}`} className="block w-full h-full">
                         {cardImage ? (
                           <SmartVehicleImage
@@ -189,7 +189,7 @@ export default function BrandsPage() {
                   key={brand._id}
                   className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col"
                 >
-                  <div className="relative h-56 bg-slate-100 border-b border-slate-100 overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-slate-100 border-b border-slate-100 overflow-hidden">
                     {brand.image ? (
                       <SmartVehicleImage
                         src={resolveMediaUrl(brand.image)}

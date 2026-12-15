@@ -382,6 +382,7 @@ async function seedCatalog({ force = false } = {}) {
 
     const isNovaOrEdge = model.slug === 'warivo-edge' || model.slug === 'warivo-nova-s';
     const isNovaXSports = model.slug === 'warivo-nova-x-sports';
+    const isCrx = model.slug === 'warivo-crx-rto';
     const baseVariant = variants[0];
     return {
       brandId: warivoBrand._id,
@@ -398,7 +399,13 @@ async function seedCatalog({ force = false } = {}) {
       warranty:
         'Graphene battery: 2 years | Lithium battery: 3 years | Motor: 3 years | Controller: 1 year | Charger: 1 year',
       colors: [],
-      images: isNovaXSports
+      images: isCrx
+        ? [
+            '/images/warivo-crx/main.jpg',
+            '/images/warivo-crx/headlight.jpg',
+            '/images/warivo-crx/cockpit.jpg',
+          ]
+        : isNovaXSports
         ? [
             '/images/warivo-nova-x-sports/side-left.jpg',
             '/images/warivo-nova-x-sports/front.png',
@@ -411,7 +418,13 @@ async function seedCatalog({ force = false } = {}) {
             '/images/warivo-nova-edge/side-rear.jpg',
           ]
         : ['/images/warivo-scooter.jpg'],
-      images360: isNovaXSports
+      images360: isCrx
+        ? [
+            '/images/warivo-crx/main.jpg',
+            '/images/warivo-crx/headlight.jpg',
+            '/images/warivo-crx/cockpit.jpg',
+          ]
+        : isNovaXSports
         ? [
             '/images/warivo-nova-x-sports/front.png',
             '/images/warivo-nova-x-sports/side-right.jpg',

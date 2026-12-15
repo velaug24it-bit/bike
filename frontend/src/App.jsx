@@ -76,7 +76,7 @@ function AppShell() {
         </Routes>
       </div>
       {!isHomePage && <Footer onOpenEnquiry={openEnquiry} />}
-      <FloatingWhatsApp onOpenEnquiry={openEnquiry} />
+      <FloatingWhatsApp onOpenEnquiry={openEnquiry} hideOnMobile={isHomePage} />
       <EnquiryModal
         isOpen={enquiryState.isOpen}
         onClose={closeEnquiry}

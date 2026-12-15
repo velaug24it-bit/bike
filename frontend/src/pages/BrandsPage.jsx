@@ -30,7 +30,7 @@ export default function BrandsPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* 6 Brand Cards Grid */}
-      <section className="bg-gradient-to-b from-electric-50/50 via-white to-slate-50 py-10 sm:py-12">
+      <section className="bg-gradient-to-b from-electric-50/50 via-white to-slate-50 py-6 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-5">
             <BackButton fallbackTo="/" label="Back to Home" />
@@ -73,7 +73,7 @@ export default function BrandsPage() {
                   return (
                     <div
                       key={brand._id}
-                      className="rounded-2xl bg-white/80 border border-dashed border-slate-300 p-6 flex flex-col items-center justify-center text-center min-h-[340px]"
+                      className="rounded-2xl bg-white/80 border border-dashed border-slate-300 p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[210px] sm:min-h-[340px]"
                     >
                       <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 text-electric-600 flex items-center justify-center shadow-sm mb-3">
                         <Clock className="w-6 h-6" />

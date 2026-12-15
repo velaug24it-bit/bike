@@ -135,7 +135,7 @@ export default function BrandPage({ onOpenEnquiry }) {
     <div className="min-h-screen bg-slate-50 pb-14">
       {/* Light Premium Brand Header Banner */}
       <section className="bg-gradient-to-br from-white via-slate-50 to-electric-50/70 border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <BackButton fallbackTo="/brands" label="Back" />
             <Link
@@ -161,7 +161,7 @@ export default function BrandPage({ onOpenEnquiry }) {
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900">
+              <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900">
                 {brand.name}
               </h1>
               {brand.tagline && (

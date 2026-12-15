@@ -186,8 +186,8 @@ export default function Viewer360({
 
         {/* Drag Hint */}
         {frames.length > 0 && (
-          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 px-3 py-1 text-[11px] font-semibold text-navy-900 shadow-sm">
-            <MoveHorizontal className="w-3.5 h-3.5 text-electric-600" />
+          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-navy-900 shadow-sm whitespace-nowrap">
+            <MoveHorizontal className="w-3.5 h-3.5 text-electric-600 shrink-0" />
             <span>Drag left or right to rotate 360°</span>
           </div>
         )}
@@ -256,7 +256,7 @@ export default function Viewer360({
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-1">
+            <div className="w-full sm:w-auto grid grid-cols-4 sm:flex gap-1">
               {presets.map((preset) => (
                 <button
                   key={preset.label}
@@ -265,7 +265,7 @@ export default function Viewer360({
                     setAutoSpin(false);
                     setAngle(preset.deg);
                   }}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                  className={`px-2 py-1.5 sm:py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold border transition-colors text-center ${
                     Math.abs(angle - preset.deg) < 18
                       ? 'bg-electric-600 text-white border-electric-600'
                       : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-electric-400'

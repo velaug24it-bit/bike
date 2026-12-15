@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useShowroom } from '../context/ShowroomContext';
 import { formatWaHref, getShowroomContacts } from '../utils/contact';
 
-export default function FloatingWhatsApp({ onOpenEnquiry }) {
+export default function FloatingWhatsApp({ onOpenEnquiry, hideOnMobile = false }) {
   const [open, setOpen] = useState(false);
   const { showroom } = useShowroom();
   const contacts = getShowroomContacts(showroom);
@@ -13,7 +13,11 @@ export default function FloatingWhatsApp({ onOpenEnquiry }) {
     'Hello NEW INDIA MOTORS, I would like to enquire about your electric scooters.';
 
   return (
-    <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
+    <div
+      className={`fixed bottom-5 right-5 z-30 flex-col items-end gap-2.5 ${
+        hideOnMobile ? 'hidden sm:flex' : 'flex'
+      }`}
+    >
       <AnimatePresence>
         {open && (
           <motion.div

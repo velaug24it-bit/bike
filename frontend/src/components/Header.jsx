@@ -77,11 +77,12 @@ export default function Header() {
               className="w-11 h-11 rounded-xl shadow-md group-hover:scale-105 transition-transform object-contain"
             />
             <div>
-              <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-950 leading-none">
+              <div className="font-display font-extrabold text-base sm:text-xl tracking-tight text-navy-950 leading-none">
                 {showroom.showroomName || 'NEW INDIA MOTORS'}
               </div>
-              <div className="text-[11px] font-bold text-electric-600 tracking-wider uppercase mt-1">
-                Multi-Brand EV Showroom • Chennimalai
+              <div className="text-[10px] sm:text-[11px] font-bold text-electric-600 tracking-wider uppercase mt-1 truncate">
+                <span className="sm:hidden">Chennimalai • EV Showroom</span>
+                <span className="hidden sm:inline">Multi-Brand EV Showroom • Chennimalai</span>
               </div>
             </div>
           </Link>
@@ -167,6 +168,23 @@ export default function Header() {
                 Explore Scooters
                 <ChevronRight className="w-4 h-4" />
               </button>
+
+              <div className="pt-3 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                <a
+                  href={contacts.telPrimary}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-navy-900 font-semibold py-2.5"
+                >
+                  <Phone className="w-3.5 h-3.5 text-eco-600" />
+                  {contacts.phonePrimary}
+                </a>
+                <a
+                  href={contacts.telSecondary}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-navy-900 font-semibold py-2.5"
+                >
+                  <Phone className="w-3.5 h-3.5 text-electric-600" />
+                  {contacts.phoneSecondary}
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

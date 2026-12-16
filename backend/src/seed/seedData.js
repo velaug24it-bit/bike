@@ -451,9 +451,10 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isNovaS
         ? [
-            '/images/warivo-nova-s/right-front.jpg',
-            '/images/warivo-nova-s/left-front.jpg',
             '/images/warivo-nova-s/side-left.jpg',
+            '/images/warivo-nova-s/front.jpg',
+            '/images/warivo-nova-s/side-right.jpg',
+            '/images/warivo-nova-s/rear.jpg',
           ]
         : isEdge
         ? [
@@ -504,8 +505,9 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isNovaS
         ? [
-            '/images/warivo-nova-s/right-front.jpg',
-            '/images/warivo-nova-s/left-front.jpg',
+            '/images/warivo-nova-s/front.jpg',
+            '/images/warivo-nova-s/side-right.jpg',
+            '/images/warivo-nova-s/rear.jpg',
             '/images/warivo-nova-s/side-left.jpg',
           ]
         : isEdge

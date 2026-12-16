@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __MEDIA_VERSION__: JSON.stringify(Date.now().toString(36)),
+  },
   server: {
     port: 5173,
     proxy: {

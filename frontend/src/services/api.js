@@ -15,6 +15,8 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+const MEDIA_VERSION = typeof __MEDIA_VERSION__ !== 'undefined' ? __MEDIA_VERSION__ : '1';
+
 export function resolveMediaUrl(path) {
   if (!path) return '';
   if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
@@ -22,6 +24,10 @@ export function resolveMediaUrl(path) {
   }
   if (path.startsWith('/uploads/') && API_BASE) {
     return `${API_BASE}${path}`;
+  }
+  if (path.startsWith('/images/')) {
+    const sep = path.includes('?') ? '&' : '?';
+    return `${path}${sep}v=${MEDIA_VERSION}`;
   }
   return path;
 }

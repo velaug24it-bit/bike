@@ -272,8 +272,8 @@ async function seedCatalog({ force = false } = {}) {
     slotOrder: 2,
     isConfigured: true,
     active: true,
-    image: '/images/warivo-scooter.jpg',
-    bannerImage: '/images/warivo-scooter.jpg',
+    image: '/images/warivo-majesty/front.jpg',
+    bannerImage: '/images/warivo-majesty/front.jpg',
     tagline: 'Long-Range Urban & RTO Electric Scooters',
     description:
       'Eight versatile electric scooter models configurable across Graphene and Lithium battery packs up to 250 km claimed range.',
@@ -294,8 +294,8 @@ async function seedCatalog({ force = false } = {}) {
     slotOrder: 3,
     isConfigured: true,
     active: true,
-    image: '/images/bgauss-scooter.jpg',
-    bannerImage: '/images/bgauss-scooter.jpg',
+    image: '/images/bgauss-c12-max-3-0/front-left.jpg',
+    bannerImage: '/images/bgauss-c12-max-3-0/front-left.jpg',
     tagline: 'Engineered Electric Commuters',
     description:
       'Explore the Oowah and C12 Max lineup at New India Motors. Visit or contact our Chennimalai showroom for availability and test rides.',

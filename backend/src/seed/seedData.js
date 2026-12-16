@@ -570,7 +570,8 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isC12MaxR
         ? [
-            '/images/bgauss-c12-max-r/front-left.jpg',
+            '/images/bgauss-c12-max-r/side-left.jpg',
+            '/images/bgauss-c12-max-r/front.jpg',
             '/images/bgauss-c12-max-r/side-right.jpg',
             '/images/bgauss-c12-max-r/rear.jpg',
           ]
@@ -604,9 +605,10 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isC12MaxR
         ? [
-            '/images/bgauss-c12-max-r/front-left.jpg',
+            '/images/bgauss-c12-max-r/front.jpg',
             '/images/bgauss-c12-max-r/side-right.jpg',
             '/images/bgauss-c12-max-r/rear.jpg',
+            '/images/bgauss-c12-max-r/side-left.jpg',
           ]
         : isOowahMax
         ? [

@@ -570,6 +570,7 @@ async function seedCatalog({ force = false } = {}) {
         : isOowahMax
         ? [
             '/images/bgauss-oowah-max/left-front.jpg',
+            '/images/bgauss-oowah-max/front.jpg',
             '/images/bgauss-oowah-max/right-front.jpg',
             '/images/bgauss-oowah-max/rear.jpg',
           ]
@@ -601,9 +602,10 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isOowahMax
         ? [
-            '/images/bgauss-oowah-max/left-front.jpg',
+            '/images/bgauss-oowah-max/front.jpg',
             '/images/bgauss-oowah-max/right-front.jpg',
             '/images/bgauss-oowah-max/rear.jpg',
+            '/images/bgauss-oowah-max/left-front.jpg',
           ]
         : isOowahEx
         ? [

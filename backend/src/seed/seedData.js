@@ -431,9 +431,10 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isCrx
         ? [
-            '/images/warivo-crx/main.jpg',
-            '/images/warivo-crx/headlight.jpg',
-            '/images/warivo-crx/cockpit.jpg',
+            '/images/warivo-crx/left.jpg',
+            '/images/warivo-crx/front.jpg',
+            '/images/warivo-crx/right.jpg',
+            '/images/warivo-crx/rear.jpg',
           ]
         : isNovaXSports
         ? [
@@ -445,6 +446,8 @@ async function seedCatalog({ force = false } = {}) {
         ? [
             '/images/warivo-edge-sports/side-left.jpg',
             '/images/warivo-edge-sports/front.jpg',
+            '/images/warivo-edge-sports/side-right.jpg',
+            '/images/warivo-edge-sports/rear.jpg',
           ]
         : isNovaS
         ? [
@@ -481,9 +484,10 @@ async function seedCatalog({ force = false } = {}) {
           ]
         : isCrx
         ? [
-            '/images/warivo-crx/main.jpg',
-            '/images/warivo-crx/headlight.jpg',
-            '/images/warivo-crx/cockpit.jpg',
+            '/images/warivo-crx/front.jpg',
+            '/images/warivo-crx/right.jpg',
+            '/images/warivo-crx/rear.jpg',
+            '/images/warivo-crx/left.jpg',
           ]
         : isNovaXSports
         ? [
@@ -494,6 +498,8 @@ async function seedCatalog({ force = false } = {}) {
         : isEdgeSports
         ? [
             '/images/warivo-edge-sports/front.jpg',
+            '/images/warivo-edge-sports/side-right.jpg',
+            '/images/warivo-edge-sports/rear.jpg',
             '/images/warivo-edge-sports/side-left.jpg',
           ]
         : isNovaS
@@ -559,6 +565,7 @@ async function seedCatalog({ force = false } = {}) {
         ? [
             '/images/bgauss-c12-max-2-0/front.jpg',
             '/images/bgauss-c12-max-2-0/side-right.jpg',
+            '/images/bgauss-c12-max-2-0/rear.jpg',
             '/images/bgauss-c12-max-2-0/side-left.jpg',
           ]
         : isC12MaxR
@@ -592,6 +599,7 @@ async function seedCatalog({ force = false } = {}) {
         ? [
             '/images/bgauss-c12-max-2-0/front.jpg',
             '/images/bgauss-c12-max-2-0/side-right.jpg',
+            '/images/bgauss-c12-max-2-0/rear.jpg',
             '/images/bgauss-c12-max-2-0/side-left.jpg',
           ]
         : isC12MaxR

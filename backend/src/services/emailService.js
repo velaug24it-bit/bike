@@ -23,8 +23,103 @@ function getSmtpConfig() {
     host,
     port,
     secure: port === 465,
+    family: 4,
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 7000,
     auth: { user, pass },
   };
+}
+
+async function sendViaResend({ recipient, replyTo, subject, textBody, htmlBody }) {
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!apiKey) return null;
+
+  const from = (process.env.RESEND_FROM || 'NEW INDIA MOTORS Website <onboarding@resend.dev>').trim();
+  const payload = {
+    from,
+    to: [recipient],
+    subject,
+    text: textBody,
+    html: htmlBody,
+    ...(replyTo ? { reply_to: replyTo } : {}),
+  };
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(7000),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Resend HTTP ${res.status}: ${errText}`);
+  }
+  return { sent: true, provider: 'resend' };
+}
+
+async function sendViaBrevo({ recipient, replyTo, subject, textBody, htmlBody }) {
+  const apiKey = (process.env.BREVO_API_KEY || '').trim();
+  if (!apiKey) return null;
+
+  const senderEmail = (process.env.BREVO_FROM || recipient).trim();
+  const payload = {
+    sender: { name: 'NEW INDIA MOTORS Website', email: senderEmail },
+    to: [{ email: recipient }],
+    subject,
+    textContent: textBody,
+    htmlContent: htmlBody,
+    ...(replyTo ? { replyTo: { email: replyTo } } : {}),
+  };
+
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': apiKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(7000),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Brevo HTTP ${res.status}: ${errText}`);
+  }
+  return { sent: true, provider: 'brevo' };
+}
+
+async function sendViaWebhook({ recipient, replyTo, subject, textBody, htmlBody, enquiry, modelSummary }) {
+  const webhookUrl = (process.env.EMAIL_WEBHOOK_URL || '').trim();
+  if (!webhookUrl) return null;
+
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      to: recipient,
+      replyTo: replyTo || '',
+      subject,
+      text: textBody,
+      html: htmlBody,
+      customerName: enquiry.customerName,
+      phone: enquiry.phone,
+      email: enquiry.email || '',
+      modelSummary,
+      message: enquiry.message || '',
+    }),
+    signal: AbortSignal.timeout(7000),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Webhook HTTP ${res.status}: ${errText}`);
+  }
+  return { sent: true, provider: 'webhook' };
 }
 
 async function sendEnquiryNotification({
@@ -37,19 +132,11 @@ async function sendEnquiryNotification({
     return { sent: false, reason: 'Skipped in test mode' };
   }
 
-  const smtp = getSmtpConfig();
-  if (!smtp) {
-    console.warn('[Email] SMTP_USER or SMTP_PASS not set; skipping automatic email notification.');
-    return { sent: false, reason: 'SMTP credentials not configured' };
-  }
-
   const recipient = (
     toEmail ||
     process.env.ENQUIRY_TO_EMAIL ||
     'newindiamotors2026@gmail.com'
   ).trim();
-
-  const transporter = nodemailer.createTransport(smtp);
 
   const modelSummary = [brandName, productName, enquiry.selectedVariant]
     .filter(Boolean)
@@ -105,16 +192,45 @@ async function sendEnquiryNotification({
     </div>
   `;
 
+  const replyTo = enquiry.email ? enquiry.email.trim() : '';
+
+  // 1. Try HTTPS-based providers first (port 443 works on Render Free Tier where SMTP 465/587 is blocked)
+  for (const fn of [sendViaWebhook, sendViaResend, sendViaBrevo]) {
+    try {
+      const res = await fn({
+        recipient,
+        replyTo,
+        subject,
+        textBody,
+        htmlBody,
+        enquiry,
+        modelSummary,
+      });
+      if (res) return res;
+    } catch (err) {
+      console.error('[Email] HTTPS provider failed:', err.message);
+    }
+  }
+
+  // 2. Fallback to direct SMTP (works locally and on paid cloud plans)
+  const smtp = getSmtpConfig();
+  if (!smtp) {
+    console.warn('[Email] No email transport configured (SMTP or HTTPS); skipping automatic email notification.');
+    return { sent: false, reason: 'Email transport not configured' };
+  }
+
+  const transporter = nodemailer.createTransport(smtp);
+
   try {
     await transporter.sendMail({
       from: `"NEW INDIA MOTORS Website" <${smtp.auth.user}>`,
       to: recipient,
-      ...(enquiry.email ? { replyTo: enquiry.email } : {}),
+      ...(replyTo ? { replyTo } : {}),
       subject,
       text: textBody,
       html: htmlBody,
     });
-    return { sent: true };
+    return { sent: true, provider: 'smtp' };
   } catch (err) {
     console.error('[Email] Failed to send enquiry notification:', err.message);
     return { sent: false, reason: err.message };

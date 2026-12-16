@@ -29,12 +29,17 @@ async function createEnquiry(req, res, next) {
       ShowroomSettings.findOne({ singletonKey: 'primary' }).select('email').lean(),
     ]);
 
-    const emailResult = await sendEnquiryNotification({
-      enquiry,
-      brandName: brandDoc?.name || '',
-      productName: productDoc?.modelName || '',
-      toEmail: showroomDoc?.email || '',
-    });
+    const emailResult = await Promise.race([
+      sendEnquiryNotification({
+        enquiry,
+        brandName: brandDoc?.name || '',
+        productName: productDoc?.modelName || '',
+        toEmail: showroomDoc?.email || '',
+      }),
+      new Promise((resolve) =>
+        setTimeout(() => resolve({ sent: false, reason: 'Email delivery timed out' }), 8000)
+      ),
+    ]);
 
     res.status(201).json({
       success: true,
